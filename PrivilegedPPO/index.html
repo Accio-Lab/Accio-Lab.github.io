@@ -222,6 +222,15 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 .hero .byline{font:italic 17px/1.4 Georgia,serif;color:inherit;opacity:.8;margin:-7px 0 18px}
 .ridge .hero h1{margin-bottom:20px}
 #cite{margin-top:38px;border-top:1px solid var(--line);padding-top:22px}
+.hero .links{flex-wrap:wrap;row-gap:10px}
+.hero .links a{white-space:nowrap}
+.hero .links a span{margin-left:4px}
+@media(max-width:900px){
+.critic .links{column-gap:clamp(10px,3.4vw,18px)}
+.critic .links a span{display:none}
+}
+#cite pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7f7;padding:16px;margin:12px 0 0;border:1px solid var(--line);border-radius:6px;font:14px/1.55 ui-monospace,monospace}
+#cite pre code{font:inherit;padding:0;background:none}
 #cite h2{margin:0 0 8px}
 #cite p{margin:0;color:var(--muted);font-style:italic}
 .citation{font-size:.85em;white-space:nowrap;scroll-margin-top:90px}
@@ -244,7 +253,7 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 <h1><span>Privileged <em>Critics</em></span> for Long-Horizon Agent<br>Reinforcement Learning</h1>
 <div class="byline">Working draft</div>
 <p>In complex, long-horizon tasks, agents make many interdependent decisions before receiving a single terminal reward. To help the critic assess progress, <span>Privileged PPO</span> gives it access to the grading rubrics, functional tests, and verification scripts that determine this reward. The actor sees only its interaction history. Across <span>Work General</span>, Code, and Terminal, Privileged PPO outperformed Standard PPO by <span>0.76–3.37</span> points on five held-out benchmarks and reached the same training reward targets with <span>10.4%–18.7% fewer rollouts.</span></p>
-<div class="links"><a href="#cases">Explore cases &nbsp; ↓</a></div>
+<div class="links"><a href="#method">Method<span aria-hidden="true"> ↓</span></a><a href="#results">Results<span aria-hidden="true"> ↓</span></a><a href="#analysis">Analysis<span aria-hidden="true"> ↓</span></a><a href="#cases">Cases<span aria-hidden="true"> ↓</span></a><a href="#cite">Cite<span aria-hidden="true"> ↓</span></a></div>
 </div>
 </header>
 <div class="switcher" role="group" aria-label="首屏设计预览">
@@ -423,7 +432,13 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 </section>
 <section id="cite">
 <h2>Cite</h2>
-<p>BibTeX citation coming soon.</p>
+<p>Project page · Working draft</p>
+<pre><code>@misc{privilegedppo2026,
+  title = {Privileged Critics for Long-Horizon Agent Reinforcement Learning},
+  year  = {2026},
+  note  = {Working draft},
+  url   = {https://accio-lab.github.io/PrivilegedPPO/}
+}</code></pre>
 </section>
 <section id="references">
 <h2>References</h2>
