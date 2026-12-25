@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Privileged Critics for Long-Horizon Agent Reinforcement Learning · Accio Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122844;--blue:#2166a8;--rust:#bd431b;--orange:#e75a24;--muted:#506278;--line:#d7dfe6;--paper:#fafbf9;--jade:#23635f;--lagoon:#266573}
+body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+.wrap{width:min(1110px,90%);margin:auto}
+nav,footer,.links,.brand{display:flex;align-items:center;gap:25px}
+nav,footer{padding:20px 0;font-size:14px}
+.brand{gap:15px;margin-right:auto;color:var(--muted)}
+.brand img{width:83px;mix-blend-mode:multiply}
+.brand span{padding-left:15px;border-left:1px solid #bdcbd6}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--rust)}
+header{position:relative;overflow:hidden;text-align:center;border-block:1px solid var(--line);background:linear-gradient(white,#f2f6fa)}
+.hero{position:relative;padding:clamp(50px,5.4vw,90px) 0 64px}
+.art{position:absolute;top:0;height:100%;width:26%;left:0;mask-image:linear-gradient(to right,black 55%,transparent)}
+.right{left:auto;right:0;transform:rotate(180deg)}
+small,.label{font:600 12px/1.5 ui-monospace,monospace;color:var(--rust);letter-spacing:.11em;text-transform:uppercase}
+h1,h2,h3{font:normal 44px/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.038em;margin:15px 0;text-wrap:balance}
+h1{font-size:clamp(32px,3.6vw,55px);margin:18px auto 22px;max-width:920px}
+h1 span{display:block;font-size:1.68em;margin-bottom:10px;letter-spacing:-.055em}
+h1 em{font-weight:normal;color:var(--rust)}
+h2{font-size:clamp(32px,3.4vw,46px)}
+h3{font-size:30px;margin:8px 0}
+p{color:var(--muted);margin:12px 0;max-width:760px}
+.hero p{margin:0 auto 28px;max-width:675px;font-size:19px}
+.links{justify-content:center;gap:12px}
+.links a,button{border-radius:7px;border:1px solid #c4ced9;background:white;color:var(--ink);font:600 14px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;cursor:pointer;padding:12px 20px}
+.links a:first-child,button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.links a:hover,button:hover{border-color:var(--orange)}
+
+@media(max-width:880px){
+.art{width:15%;opacity:.36}
+.brand span{display:none}
+}
+@media(max-width:620px){
+body{font-size:16px}
+nav{gap:clamp(7px,2vw,14px);font-size:13px}
+.brand img{width:65px}
+
+}
+@media(max-width:420px){
+nav.wrap{width:95%;font-size:12px;gap:6px}
+.brand img{width:50px}
+}
+@media(max-width:340px){
+nav.wrap{font-size:11px;gap:5px}
+.brand img{width:43px}
+}
+@media(max-width:380px){
+h1{font-size:clamp(25px,6.4vw,32px)}
+h1 span{font-size:1.72em}
+.hero p{font-size:16px}
+.hero{padding:38px 0}
+.art{display:none}
+.links a{font-size:13px;padding:10px}
+}
+
+main{background:#fff;color:#404040;font:17px/1.56 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--accent:var(--lagoon);padding:38px 0 58px;position:relative}
+article,footer.wrap{width:min(760px,89%);margin:auto}
+main :is(section,h2,h3,figure){scroll-margin-top:28px}
+main p{font:inherit;color:inherit;margin:14px 0}
+main h2,main h3{font-family:inherit;font-weight:700;color:#171717;letter-spacing:-.012em;line-height:1.26;text-wrap:pretty}
+main h2{font-size:1.43em;margin:40px 0 12px}
+main h3{font-size:1.13em;margin:32px 0 9px}
+main strong,main p a,main li a{color:var(--accent);font-weight:bold}
+main p a:hover,main li a:hover,.ref:hover{text-decoration:underline}
+main code{font: .87em ui-monospace,monospace;overflow-wrap:anywhere}
+main ol{padding-left:24px;margin:16px 0}
+main li{padding-left:3px;margin:8px 0}
+article :is(p,li,figcaption,caption){text-align:justify;text-align-last:start;text-wrap:pretty}
+@media(max-width:650px){
+article :is(p,li,figcaption,caption){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+}
+main li::marker{color:var(--accent)}
+figure{width:min(760px,94vw);margin:25px 0 26px 50%;transform:translateX(-50%)}
+figure img{width:100%;display:block;height:auto}
+figure>a{display:block;cursor:zoom-in}
+.f1,.f2{width:100%}
+.f1{margin-top:0}
+.curves{width:min(680px,92vw);margin-block:27px}
+#cases figure{width:min(600px,93vw);margin-top:18px}
+main .note,figcaption,caption{font-size:14.5px;line-height:1.45;color:#626b76}
+figcaption{width:min(760px,89vw,100%);margin:9px auto 0}
+.ref,figcaption b{color:#363e48;font-weight:700}
+caption{caption-side:top;text-align:left;padding-bottom:9px}
+table{border-collapse:collapse;width:100%;text-align:right;border-block:1.3px solid #47525c;margin:21px 0 8px;font-size:16px}
+th,td{padding:7px}
+th{font-weight:600;border-bottom:1px solid #9aa2aa}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+td:nth-child(4){font-weight:bold}
+td:last-child{color:var(--accent);font-weight:600}
+tbody th[scope="rowgroup"]{background:#ededed;text-align:left;padding:4px 8px;font-weight:700;border-bottom:0}
+tbody+tbody{border-top:1px solid #9aa2aa}
+main .note{margin:6px 0 16px}
+#contents{display:none}
+@media(min-width:1320px){
+#contents{display:block;position:absolute;left:max(20px,calc(50% - 710px));top:42px;bottom:48px;width:min(220px,calc(50% - 480px))}
+#contents div{position:sticky;top:34px;max-height:calc(100vh - 68px);overflow:auto}
+#contents a{display:block;color:#6c747e;padding:5px 0 5px 13px;font-size:14px;line-height:1.36;border-left:1px solid #e1e6ea}
+#contents a.sub{padding-left:26px;font-size:13px}
+#contents a:hover,#contents a[aria-current]{color:var(--accent);border-color:var(--accent)}
+#contents a[aria-current]{font-weight:bold}
+}
+footer.wrap{padding:20px 0;font-size:14px;color:var(--muted)}
+footer a{margin-left:auto}
+@media(max-width:650px){
+main{font-size:16px;padding:24px 0 38px}
+main h2{margin-top:30px}
+main .note,figcaption,caption,footer.wrap{font-size:13px}
+table{font-size:clamp(11px,3.2vw,14px)}
+th,td{padding:8px 2px}
+}
+@media print{#contents{display:none}figure{break-inside:avoid}h2,h3{break-after:avoid}}
+.ref{color:var(--accent)}
+#curves-work,#cases .note:has(+ #invoice){--domain:#7651af;--tint:#eee7fc}
+#curves-code,#cases .note:has(+ #scheduler){--domain:#00768b;--tint:#d8f4f6}
+#curves-terminal,#cases .note:has(+ #sqlite){--domain:#bd442f;--tint:#ffe5d9}
+.curves b,#cases .note span{color:var(--domain);background:linear-gradient(transparent 65%,var(--tint) 65%);padding:0 .09em}
+figure>a img{cursor:zoom-in}
+/* Cover studies are available only via the preview links. */
+.cover-art,.switcher{display:none}
+body[data-cover] .switcher{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 0;background:#fff;border-bottom:1px solid #e4e7e9}
+.switcher button{background:transparent;border:0;border-radius:4px;padding:7px 13px;color:#5a6873;font:500 13px/1.3 system-ui,sans-serif}
+.switcher button[aria-pressed=true]{background:#132e40;color:white}
+.switcher button:hover{box-shadow:inset 0 0 0 1px #93a5ac}
+:is(.ridge,.tide) .art{display:none}
+:is(.ridge,.tide) .cover-art{display:block;position:absolute;pointer-events:none}
+:is(.ridge,.tide) .links a{border-radius:4px}
+:is(.ridge,.tide) .links a+a{background:none;border-color:transparent;padding-inline:9px;color:inherit}
+:is(.ridge,.tide) .links a+a:hover{text-decoration:underline;text-underline-offset:5px}
+.ridge{background:#fbf7ed;border-color:#e2dccd;text-align:left;color:#102f3a}
+.ridge .hero{padding-block:clamp(52px,5vw,84px) clamp(62px,6vw,96px)}
+.ridge .cover-art{right:0;bottom:0;width:54%;height:100%}
+.ridge small{color:#a33d24;display:flex;align-items:center;gap:13px;font-size:11px}
+.ridge small:before{content:"";width:32px;border-top:2px solid}
+.ridge h1{margin:24px 0;font-size:clamp(34px,3.55vw,50px);line-height:1.06;max-width:60%;text-wrap:initial}
+.ridge h1 span{font-size:1.67em;line-height:1.05;margin-bottom:13px}
+.ridge h1 em{color:#bd4627}
+.ridge .hero p{max-width:min(49%,540px);margin:0 0 29px;line-height:1.6;font-size:17px;color:#41565c}
+.ridge .links{justify-content:flex-start}
+.ridge .links a:first-child{background:#102f3a}
+.tide{background:radial-gradient(ellipse at 50% 112%,#134655,transparent 68%),#071d2c;color:#fffaf0;border:0}
+.tide .cover-art{inset:0;width:100%;height:100%}
+.tide .hero{padding:clamp(54px,5vw,88px) 0 100px}
+.tide small{color:#89dace;letter-spacing:.17em;font-size:11px}
+.tide h1{font-size:clamp(34px,3.3vw,52px);letter-spacing:-.035em}
+.tide h1 span{font-size:1.93em;letter-spacing:-.05em}
+.tide h1 em{color:#ffc28a}
+.tide .hero p{max-width:min(60vw,650px);font-size:17px;color:#c5d6dc}
+.tide .links a:first-child{background:#ffcf9e;color:#102c3d;border-color:transparent}
+@media(max-width:900px){
+.ridge h1{font-size:3.95vw;max-width:64%}
+.ridge .hero p{font-size:16px;max-width:53%}
+.ridge .cover-art{width:49%;height:87%}
+.tide .hero p{max-width:74vw}
+}
+@media(max-width:700px){
+.ridge .hero{padding:40px 0 clamp(170px,45vw,265px)}
+.ridge .cover-art{width:100%;height:clamp(170px,45vw,265px)}
+.ridge .hero p,.tide .hero p,.ridge h1{max-width:none}
+.ridge h1,.tide h1{font-size:clamp(22px,6.35vw,38px)}
+.tide h1 span{font-size:1.72em}
+.tide .hero{padding:44px 0 94px}
+.tide .hero p{font-size:16px}
+.tide .cover-art{top:auto;height:105px}
+.switcher button{padding:7px 9px;font-size:12px}
+}
+@media print{body[data-cover] .switcher{display:none}}
+.accio{background:#faf9f3;color:#102629;border-color:#d6dbd3}
+.accio .hero{padding-block:clamp(50px,5vw,82px) clamp(56px,5vw,84px)}
+.accio small{color:#396365;letter-spacing:.14em;font-size:11px}
+.accio small:before{border-width:1px;width:38px}
+.accio h1{font-size:clamp(33px,3.45vw,48px);line-height:1.09;letter-spacing:-.033em}
+.accio h1 span{font-size:1.72em;margin-bottom:15px}
+.accio h1 em{color:#086a73}
+.accio .hero p{font:normal clamp(17px,1.35vw,20px)/1.52 Georgia,"Times New Roman",serif;color:#374e50;max-width:min(49%,535px);padding-top:18px;border-top:1px solid #cbd5ce;margin-bottom:23px}
+.accio .links{gap:26px}
+.accio .links a,.accio .links a:first-child,.accio .links a+a{font:600 14px/1.7 -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:0 0 2px;background:none;color:#114e55;border:0;border-bottom:1px solid #749b97;border-radius:0;text-decoration:none}
+.accio .links a:hover{color:#092729;border-color:currentColor}
+@media(min-width:701px) and (max-width:900px){.accio h1{font-size:3.85vw}.accio .hero p{max-width:52%}}
+@media(max-width:700px){
+.accio .hero{padding:34px 0 clamp(190px,53vw,290px)}
+.accio .cover-art{height:clamp(185px,51vw,285px)}
+.accio h1{font-size:clamp(22px,6.25vw,36px);margin:18px 0}
+.accio .hero p{max-width:none;margin-bottom:17px;padding-top:15px}
+.accio .links{gap:18px}
+.accio .links a,.accio .links a:first-child,.accio .links a+a{font-size:13px}
+body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
+.switcher button{font-size:11px;padding:7px 6px}
+}
+.critic{background:#f6f9f8;color:#172d35;border-color:#d6e1e2}
+.critic h1 em{color:#316d70}
+.critic small{color:#41686b}
+.critic .hero p{color:#40555a}
+.critic .links a,.critic .links a:first-child,.critic .links a+a{color:var(--lagoon);border-color:#88a8aa}
+.critic .cover-art{width:min(55%,calc(50% + 70px));height:100%}
+.critic .hero p{border-color:#cddddd}
+.critic .links a:hover,body:has(.critic) nav a:hover{color:#245b78;border-color:currentColor}
+.critic .cover-art stop{stop-color:var(--jade)}
+.critic .cover-art stop:last-child{stop-color:#416c83}
+@media(max-width:900px){.critic .cover-art{width:50%;height:85%}}
+@media(max-width:700px){.critic .cover-art{height:clamp(185px,51vw,285px);width:100%}}
+.hero p{text-wrap:pretty;text-wrap:balance}
+.hero p span{white-space:nowrap}
+.ridge .hero p{text-align:left}
+@media(min-width:901px){.critic .hero p{font-size:clamp(16px,1.47vw,18px);max-width:min(60%,32em);text-align:justify;text-wrap:pretty}}
+@media(max-width:900px){.ridge .hero p{text-align:left;text-wrap:pretty}}
+.hero .byline{font:italic 17px/1.4 Georgia,serif;color:inherit;opacity:.8;margin:-7px 0 18px}
+.ridge .hero h1{margin-bottom:20px}
+#cite{margin-top:38px;border-top:1px solid var(--line);padding-top:22px}
+#cite h2{margin:0 0 8px}
+#cite p{margin:0;color:var(--muted);font-style:italic}
+.citation{font-size:.85em;white-space:nowrap;scroll-margin-top:90px}
+#references ol{list-style:none;padding:0;font-size:.91em}
+#references li{display:grid;grid-template-columns:2em minmax(0,1fr);text-align:justify;text-align-last:start;padding:0;margin:14px 0;scroll-margin-top:32px}
+#references li>span{hyphens:auto;hyphenate-limit-chars:7 3 3;text-wrap:pretty}
+#references li>a{font-variant-numeric:tabular-nums}
+#references li:target{background:#eef6f5}
+#references a:hover,.citation:hover{text-decoration:underline}
+</style>
+</head>
+<body id="top">
+<nav class="wrap"><a class="brand" href="#top"><img src="data:image/png;base64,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" alt="Accio"><span>Research</span></a><a href="#introduction">Intro</a><a href="#method">Method</a><a href="#results">Results</a><a href="#analysis">Analysis</a><a href="#cases">Cases</a><a href="#cite">Cite</a></nav>
+<header>
+<svg class="art" aria-hidden="true" viewBox="0 0 400 540" preserveAspectRatio="xMinYMid slice"></svg>
+<svg class="art right" aria-hidden="true" viewBox="0 0 400 540" preserveAspectRatio="xMinYMid slice"></svg>
+<svg class="cover-art" aria-hidden="true" preserveAspectRatio="none"></svg>
+<div class="wrap hero">
+<small>Accio Lab</small>
+<h1><span>Privileged <em>Critics</em></span> for Long-Horizon Agent<br>Reinforcement Learning</h1>
+<div class="byline">Working draft</div>
+<p>In complex, long-horizon tasks, agents make many interdependent decisions before receiving a single terminal reward. To help the critic assess progress, <span>Privileged PPO</span> gives it access to the grading rubrics, functional tests, and verification scripts that determine this reward. The actor sees only its interaction history. Across <span>Work General</span>, Code, and Terminal, Privileged PPO outperformed Standard PPO by <span>0.76–3.37</span> points on five held-out benchmarks and reached the same training reward targets with <span>10.4%–18.7% fewer rollouts.</span></p>
+<div class="links"><a href="#cases">Explore cases &nbsp; ↓</a></div>
+</div>
+</header>
+<div class="switcher" role="group" aria-label="首屏设计预览">
+<button data-mode="original">01　原版</button>
+<button data-mode="ridge">02　山脊</button>
+<button data-mode="tide">03　夜潮</button>
+<button data-mode="brand">04　Accio</button>
+<button data-mode="accio">05　Critic</button>
+</div>
+<main>
+<aside id="contents" aria-label="Article contents"><div>
+<a href="#overview">Introduction</a>
+<a href="#contributions">Our contributions</a>
+<a href="#method">Privileged value estimation</a>
+<a href="#results">Policy learning</a>
+<a href="#analysis">Analysis and Findings</a>
+<a href="#domains" class="sub">Cross-domain results</a>
+<a href="#efficiency" class="sub">Training sample efficiency</a>
+<a href="#ranking" class="sub">Within-task ranking</a>
+<a href="#advantages" class="sub">Actor’s learning signals</a>
+<a href="#cases">Case studies</a>
+<a href="#invoice" class="sub">Work General</a>
+<a href="#sqlite" class="sub">Terminal</a>
+<a href="#scheduler" class="sub">Code</a>
+<a href="#discussion">Discussion and Conclusion</a>
+<a href="#cite">Cite</a>
+<a href="#references">References</a>
+</div></aside>
+<article>
+<section id="overview">
+<figure class="paperfig f1">
+<a href="figure-1.png"><img src="figure-1.png" alt="Privileged PPO architecture, training reward curves, mean gains in EV and reward, and all five benchmark scores."></a>
+<figcaption><span class="ref">Figure 1.</span> <b>Privileged PPO for long-horizon agents.</b> (a) Overview of Privileged PPO. Only the critic receives the evaluation criteria. (b) Training reward by domain. (c) Mean gains in critic EV and training reward over Standard PPO. (d) Scores on five benchmarks.</figcaption>
+</figure>
+<h2 id="introduction">Introduction</h2>
+<p>Language model agents gather information, call tools and revise their plans over many turns. In reinforcement learning, a single reward at the end may be the only feedback for all those decisions. Group Relative Policy Optimization (GRPO) estimates advantages by comparing rewards across attempts at the same task, which can be expensive when each attempt requires many tool calls. Proximal Policy Optimization (PPO) can learn from one attempt per task. Its critic estimates the expected terminal reward from the interaction history. Those estimates shape the feedback the actor receives.</p>
+<p>What can the critic infer from the interaction history alone? The prompt may leave the scoring criteria and their weights implicit. Without intermediate rewards, the critic must piece together evidence across turns to judge progress. Later tool calls can compound an early mistake or reveal it in time to correct it. In <a href="#invoice">a financial reconciliation task</a>, an agent found a duplicate payment but overstated its value. The critic had to estimate how much credit the discovery earned, how the error would affect the balance and whether the agent would catch it before submitting the report.</p>
+<p>Training environments already encode the scoring criteria. Yet prior work leaves open whether sharing them with the critic helps the actor learn. BPCO&nbsp;<a class="citation" id="cit-1" href="#ref-1">[1]</a> found that reference answers improved critic explained variance (EV) and AIME 2025 accuracy after training on DeepScaleR. Grading rubrics raised EV without improving training reward on OpenRubrics&nbsp;<a class="citation" id="cit-2" href="#ref-2">[2]</a>. Le Critique&nbsp;<a class="citation" id="cit-3" href="#ref-3">[3]</a> reported its largest gain from privileged inputs in multi-turn Sudoku, where the critic saw the solved grid. The authors discussed rubrics but did not test them as critic inputs. Wei et al.&nbsp;<a class="citation" id="cit-4" href="#ref-4">[4]</a> found little change in math accuracy despite higher EV near the end of responses. Their terminal experiments compared PPO with GRPO but did not isolate the effect of giving the PPO critic grading tests and target states.</p>
+<p><em>Can task evaluation criteria help critics estimate returns more accurately and improve policy performance and sample efficiency in long-horizon agent tasks, <strong>where sparse and delayed rewards make it difficult to assess progress across multiple turns</strong>?</em></p>
+<p>To answer this question, we compared Standard PPO and <strong>Privileged PPO</strong> across three domains. Both use the same criteria to score a completed attempt. We varied only whether the critic could also use those criteria to estimate returns from the interaction history. In Work General, the privileged critic sees the grading rubric. In Code, it sees the test command and test patch. In Terminal, it sees the test command and verification script.</p>
+<p>Consider the duplicate payment again. The interaction history shows that the agent found the duplicate. The rubric tells the critic how much credit that discovery earns and which parts of the final report still matter. In our PPO setup, each token’s raw advantage equals the terminal reward minus the value predicted just before that token. Even when the final score stays fixed, a different value estimate changes the feedback the actor receives. The actor sees only its interaction history during training and deployment. Privileged PPO reuses the existing criteria without additional annotations or rollouts and leaves actor inference unchanged.</p>
+<p>With matched rollout budgets, Privileged PPO improved mean critic EV and mean training reward in all three domains. It outperformed Standard PPO by 0.76–3.37 points on five held-out benchmarks and reached the same training reward targets with 10.4%–18.7% fewer rollouts. The privileged critic also ranked two attempts at the same task more accurately, even though both attempts shared the same evaluation criteria.</p>
+<p>To see how these estimates shape the actor’s learning signals, we held the actor and trajectories fixed and switched critics. Most of the change in raw advantages came from shifts in each trajectory’s mean advantage. With the privileged critic, zero-reward attempts accounted for a larger share of the batch gradient projection in all three domains. This greater relative weight on negative feedback may discourage the actor from repeating unsuccessful strategies.</p>
+</section>
+<section id="contributions">
+<h2>Our contributions</h2>
+<ol>
+<li>We systematically analyze how grading rubrics, functional tests, and verification scripts affect long-horizon agent RL when used as privileged critic inputs. Controlled PPO comparisons isolate their contribution to value estimation, policy performance, and sample efficiency.</li>
+<li>Our experiments show that privileged critics achieve higher EV and rank attempts at the same task more accurately in all three domains. Privileged PPO gains 0.76–3.37 points on five held-out benchmarks and reaches the same training reward targets with 10.4%–18.7% fewer rollouts.</li>
+<li>Our theoretical analysis shows when evaluation criteria help predict returns beyond what the history representation captures and how shifts in each trajectory's mean advantage affect the policy gradient. In controlled replay, these shifts explain 76.2%–83.5% of the mean squared change in raw advantages. Zero-reward attempts contribute a larger share of the batch gradient projection.</li>
+</ol>
+</section>
+<section id="method">
+<h2>Privileged value estimation</h2>
+<p>In asymmetric actor–critic methods, the critic can use information hidden from the actor&nbsp;<a class="citation" id="cit-5" href="#ref-5">[5]</a>. SWEET-RL&nbsp;<a class="citation" id="cit-6" href="#ref-6">[6]</a> uses this approach to provide step-level feedback on collaborative tasks. Manvi et al.&nbsp;<a class="citation" id="cit-7" href="#ref-7">[7]</a> give the critic other scored attempts at the same prompt. In Privileged PPO, the critic receives the evaluation criteria fixed before the episode. It never receives the evaluator’s verdict on the current attempt as an input.</p>
+<p>The information available to the privileged critic depends on the task. It reads the rubric in Work General, the test command and test patch in Code, or the test command and verification script in Terminal. The actor sees only its interaction history, during training and at deployment.</p>
+<figure class="paperfig f2">
+<a href="figure-2.png"><img src="figure-2.png" alt="The actor and environment share a rollout. Both variants use the evaluator, and only the privileged critic sees the criteria through the blue arrow."></a>
+<figcaption><span class="ref">Figure 2.</span> <b>Standard PPO and Privileged PPO.</b> Both use the same evaluation criteria to compute the terminal reward. Only the privileged critic receives these criteria as input.</figcaption>
+</figure>
+<p>The actor and critic are separate models. For a complete episode with a single terminal reward and γ = λ<sub>GAE</sub> = λ<sub>target</sub> = 1, each agent-generated token’s raw advantage is <i>Aₜ = R − vₜ</i>, where <i>vₜ</i> is the critic’s prediction just before that token. On an attempt that earns zero, a higher prediction makes the raw advantage more negative. That is how the grading criteria can change the feedback the actor receives.</p>
+</section>
+<section id="results">
+<h2>How do privileged critics affect policy learning?</h2>
+<p>We started each run from MiMo-V2.6-Distill-Qwen-9B and trained separately on each domain. We used <a href="https://github.com/Accio-Lab/Dressage">Dressage</a> for multi-turn rollouts and PPO training. Both variants used a 10-step critic warm-up, one rollout per prompt and 128 rollouts per batch. Both bounded critic predictions to the interval (0, 1). We reused the existing criteria without collecting extra annotations. We evaluated both policies without their critics.</p>
+<table>
+<caption><span class="ref">Table 3.</span> Benchmark scores by domain. Base denotes MiMo-V2.6-Distill-Qwen-9B.</caption>
+<thead><tr><th>Benchmark</th><th>Base</th><th>Standard PPO</th><th>Privileged PPO</th><th>Gain (points)</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" colspan="5">Work General</th></tr>
+<tr><td>JobBench</td><td>17.1</td><td>19.2</td><td>22.2</td><td>+3.0</td></tr>
+<tr><td>OfficeQA Pro v1</td><td>21.1</td><td>25.6</td><td>26.3</td><td>+0.8</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="5">Code</th></tr>
+<tr><td>SWE-bench Verified</td><td>64.2</td><td>65.6</td><td>66.6</td><td>+1.0</td></tr>
+<tr><td>SWE-bench Pro</td><td>45.0</td><td>46.2</td><td>47.6</td><td>+1.4</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="5">Terminal</th></tr>
+<tr><td>Terminal-Bench 2.1</td><td>36.0</td><td>49.4</td><td>52.8</td><td>+3.4</td></tr>
+</tbody></table>
+<p class="note">Gains use unrounded scores. We evaluate Work General at step 160 and Code and Terminal at step 150.</p>
+<h3 id="training">Work General: grading rubrics</h3>
+<p>The left panels track training reward. The right panels track explained variance (EV), a measure of how well the critic predicts differences in reward. We report mean gains over the training steps common to all three domains (steps 0–148). In Work General, giving the critic the rubric raised mean training reward by 0.0195 and mean EV by 0.0348.</p>
+<figure class="curves" id="curves-work">
+<a href="work.png"><img src="work.png" alt="Work General training reward and critic explained variance for Standard and Privileged PPO"></a>
+<figcaption><span class="ref">Figure 3.</span> <b>Work General.</b> Training reward and critic EV on MiMo General.</figcaption>
+</figure>
+<h3>Code: functional tests</h3>
+<p>In Code, the gain in mean EV (+0.0129) was less than half that in Work General, yet mean training reward improved more (+0.0264). On SWE-bench Verified and SWE-bench Pro, Privileged PPO gained 1.0 and 1.4 points, respectively.</p>
+<figure class="curves" id="curves-code">
+<a href="code.png"><img src="code.png" alt="Code training reward and critic explained variance for Standard and Privileged PPO"></a>
+<figcaption><span class="ref">Figure 4.</span> <b>Code.</b> Training reward and critic EV on MiMo Code.</figcaption>
+</figure>
+<h3>Terminal: environment verification scripts</h3>
+<p>Terminal had the largest gain in mean EV (+0.0477). The verifier gives each attempt either zero or one, so a gain of 0.0569 in mean reward translates directly into a <strong>5.69 percentage point increase in training success</strong>.</p>
+<figure class="curves" id="curves-terminal">
+<a href="terminal.png?v=155"><img src="terminal.png?v=155" alt="Terminal training reward and critic explained variance for Standard and Privileged PPO"></a>
+<figcaption><span class="ref">Figure 5.</span> <b>Terminal.</b> Training reward and critic EV on TMax.</figcaption>
+</figure>
+</section>
+<section id="analysis">
+<h2>Analysis and Findings</h2>
+<h3 id="domains">Does privileged information improve both value estimation and policy learning across domains?</h3>
+<p>Privileged PPO achieves higher mean critic EV and training reward in all three domains. Across all five benchmarks, the gains range from 0.76 to 3.37 points. These gains require only a simple modification to the critic’s input, with no additional training rollouts or changes to the actor’s inference procedure.</p>
+<p>The gain in mean EV is nearly three times as large in Work General as in Code, yet the gain in mean training reward is smaller.</p>
+<h3 id="efficiency">Does privileged information improve training sample efficiency?</h3>
+<p>Privileged PPO used 13.25% fewer rollouts in Work General, 18.71% fewer in Code and 10.37% fewer in Terminal. In Code, Standard PPO needed 19,840 rollouts to reach the training reward target. Privileged PPO got there in 16,128. That saves <strong>3,712 attempts</strong>, each of which can involve editing files, running tests and inspecting the results.</p>
+<figure>
+<a href="efficiency.png"><img src="efficiency.png" alt="Rollout savings at matched training reward were 13.25% in Work General, 18.71% in Code and 10.37% in Terminal."></a>
+<figcaption><span class="ref">Figure 6.</span> <b>Training sample efficiency across domains.</b> Circles mark when each method first meets the reward target. Arrows show the number and percentage of rollouts saved.</figcaption>
+</figure>
+<p>For each domain, we took Standard PPO’s unrounded mean training reward over the 20 steps ending at its evaluation checkpoint. To count as reaching that target, a run’s trailing 20-step average had to stay at or above it for five consecutive steps. We counted rollouts through the first of those steps, including critic warm-up and rollouts later filtered out.</p>
+<p class="note">Privileged PPO also qualified earlier in all three domains when we recomputed the targets using 10- and 30-step averaging windows.</p>
+<h3 id="ranking">Does privileged information improve within-task trajectory ranking?</h3>
+<p>Suppose a critic knows which bugs are easy to fix. It could explain a lot of the variation in reward while giving two very different patches for the same bug identical predictions. Can it also pick the better patch?</p>
+<p>Our analysis shows that the criteria add predictive information when they change the expected return given the critic’s representation of the history. To separate differences in task difficulty from differences in performance, we compared two attempts at each task with different final rewards.</p>
+<p>At step 150, both critics ranked the same 128 pairs per domain. A ranking is correct when the critic assigns a higher value to the attempt with the higher terminal reward. Ties receive half credit.</p>
+<p>Each turn is a sequence of tokens generated by the agent. <em>Final</em> uses the value just before the first token of each attempt’s last turn. <em>Matched</em> uses the value just before the same turn number in both attempts, taking the last turn of the attempt with fewer turns. <em>Mean</em> averages values over all agent-generated tokens.</p>
+<figure>
+<a href="ranking.png"><img src="ranking.png" alt="Before the final turn, ranking accuracy improves by 6.6 points in Work General, 17.6 in Code and 16.8 in Terminal."></a>
+<figcaption><span class="ref">Figure 7.</span> <b>Within-task ranking gains over Standard PPO at step 150.</b> (a) Mean critic EV gain over training versus ranking accuracy gain under <em>Mean</em>. (b) Ranking accuracy gains under all three strategies.</figcaption>
+</figure>
+<p>The privileged critic ranked attempts more accurately in every domain under all three comparisons. Averaging over tokens, accuracy rose from <strong>63.5% to 78.4%</strong> across 384 pairs. Code had the smallest EV gain (+0.0129) and the largest ranking gain (+21.9 percentage points) under this measure.</p>
+<h3 id="advantages"><span id="gradients"></span>How does privileged information reshape the actor’s learning signals?</h3>
+<p>Most of the change in raw advantages comes from shifts in the mean advantage of each trajectory. At step 150, we evaluated both critics on the same trajectories sampled by the standard actor in each domain, without filtering by reward. With equal weight assigned to each trajectory, shifts in trajectory means account for 76.2% of the mean squared change in raw advantages in Work General, 83.5% in Code, and 76.5% in Terminal.</p>
+<p>In a separate gradient replay experiment, we held the step-150 standard actor and replay batches fixed and changed only the critic. We measured how much the gradients from zero-reward attempts contributed along the batch gradient direction before any optimizer update. These attempts account for a larger share of the batch gradient projection under the privileged critic in all three domains (Figure 8). The mean share rises from 61.51% to 83.54% in Work General, from 58.44% to 85.27% in Code, and from 72.73% to 95.93% in Terminal.</p>
+<p>In Code and Terminal, the share increases in every replay batch. At step 150, switching critics on the same trajectories also increases the mean gradient norm of failed attempts by 28.5% in Code and 35.1% in Terminal, while gradients on successful attempts weaken.</p>
+<p>On failed attempts (<i>R = 0</i>), higher value estimates give tokens more negative weights in the policy gradient (Section 4.3, Equation 10). Stronger negative feedback may discourage the actor from repeating unsuccessful strategies and leave more probability mass for alternatives. In mathematical reasoning, penalizing incorrect answers can shift probability toward other plausible solutions&nbsp;<a class="citation" id="cit-8" href="#ref-8">[8]</a> and encourage exploration of new reasoning paths&nbsp;<a class="citation" id="cit-9" href="#ref-9">[9]</a>.</p>
+<figure>
+<a href="projection.png"><img src="projection.png" alt="Zero-reward gradient projection shares increase from 61.51% to 83.54% in Work General, 58.44% to 85.27% in Code and 72.73% to 95.93% in Terminal."></a>
+<figcaption><span class="ref">Figure 8.</span> <b>Batch gradient decomposition under the standard and privileged critics.</b> (a) In each domain, gradients from zero-reward (orange) and nonzero-reward (gray) attempts sum to the batch gradient (navy). Orange segments show the mean projection shares of zero-reward attempts. Arrow angles are schematic. (b) We switch critics on identical attempts with the step-150 standard actor before any optimizer update. Each bar shows the mean across batches.</figcaption>
+</figure>
+</section>
+<section id="cases">
+<h2>How privileged information helps the critic in three case studies</h2>
+<p>We picked one task per domain where Privileged PPO scored higher. To compare the critics, we replayed each recorded attempt with both critics at step 150, keeping every action and observation fixed.</p>
+<p class="note">Turns count assistant replies starting at 1, including the final answer. Brackets show zero-based message indices, counting system, user and tool messages as well. Ellipses mark omitted turns. Figure numbers link to the corresponding pages of the paper.</p>
+<p class="note"><span>Work General</span></p>
+<h3 id="invoice">The privileged critic more accurately predicted the score for the incorrect answer.</h3>
+<p>A customer ledger listed the same September payment twice. Both agents found the duplicate. The Standard PPO agent converted 4,200,000 pence to <strong>£420,000</strong>, ten times the correct amount. It also reported £600,000 in valid receipts instead of £60,000. The resulting balance was −£475,000. The Privileged PPO agent reported the correct £65,000 due.</p>
+<figure class="paperfig f11">
+<a href="figure-11.png"><img src="figure-11.png" alt="Alderbrook invoice reconciliation. The two agents report £420,000 and £42,000 for the same duplicate payment."></a>
+<figcaption><span class="ref">Figure 11.</span> <b>Work General.</b> Both actors identified the duplicate payment. Standard PPO overstated its value tenfold and scored 12 out of 42. Privileged PPO reported the correct amount and earned full credit.</figcaption>
+</figure>
+<p>Between the predictions immediately before the first and last tokens of the incorrect answer, the privileged critic’s estimate fell from 0.860 to 0.383 and the standard critic’s from 0.949 to 0.822. The answer earned 0.286. By the last token, the privileged critic’s absolute error was 0.10, compared with 0.54 for the standard critic. On the correct answer, both stayed above 0.94 at the first and last tokens.</p>
+<p class="note"><span>Terminal</span></p>
+<h3 id="sqlite">The privileged critic gave stronger negative feedback on the failed attempt.</h3>
+<p>The user asked for an execution plan in <code>query_plan.txt</code>. After 56 turns, the Standard PPO agent had saved the SQL command itself. The other agent saved the rows SQLite returned. The verifier looked for evidence of an actual plan, such as <code>SCAN</code> or <code>B-TREE</code>.</p>
+<figure class="paperfig f12">
+<a href="figure-12.png"><img src="figure-12.png" alt="SQLite query plan. The two files contain the SQL command and the output rows, respectively."></a>
+<figcaption><span class="ref">Figure 12.</span> <b>Terminal.</b> Standard PPO saved the SQL command. Privileged PPO saved the execution plan returned by SQLite. Only the latter contained the keywords required by the verifier.</figcaption>
+</figure>
+<p>The Standard PPO attempt earned zero reward, so each token’s raw advantage equaled the negative of its predicted value. We replayed that failed attempt with both critics. Across the tokens of the final answer (turn 56), the mean raw advantage was −0.199 with the standard critic and −0.855 with the privileged critic. The negative feedback was <strong>4.3 times as strong</strong> in magnitude. This comparison alone cannot tell us whether the privileged critic identified the file error.</p>
+<p class="note"><span>Code</span></p>
+<h3 id="scheduler">Only the privileged critic ranked the passing patch higher.</h3>
+<p>A Go scheduler crashed when a user entered <code>1:00</code>. The Standard PPO agent wrote a test that expected a format error. Its test passed. The Privileged PPO agent changed the parser so that <code>1:00</code> and <code>01:00</code> meant the same thing.</p>
+<figure class="paperfig f13">
+<a href="figure-13.png"><img src="figure-13.png" alt="Go scheduler patches and test outputs. Standard PPO rejects 1:00 while Privileged PPO accepts it as 01:00."></a>
+<figcaption><span class="ref">Figure 13.</span> <b>Code.</b> Standard PPO's new test passed because it expected the parser to reject <code>1:00</code>. The evaluator required the opposite behavior. Privileged PPO changed the parser to accept the input.</figcaption>
+</figure>
+<p>Either approach could prevent the crash. The regression tests settled the ambiguity by requiring the scheduler to <strong>accept single-digit hours</strong>, with or without seconds. Neither actor saw those tests. Just before the final answer, the value of the passing patch minus that of the failing patch changed from <strong>−0.0117 to +0.2092</strong> when we switched to the privileged critic.</p>
+</section>
+<section id="discussion">
+<h2>Discussion and Conclusion</h2>
+<h3>What can a critic learn from evaluation criteria?</h3>
+<p>A reference solution shows one way to complete a task. A rubric, test, or verification script specifies what the evaluator checks. In our experiments, both PPO variants used the same checks for scoring. The privileged critic ranked attempts at the same task more accurately even though those attempts shared the same criteria. This gain cannot be explained solely by distinguishing easy tasks from difficult ones.</p>
+<h3>From value estimation to policy learning.</h3>
+<p>Larger gains in critic EV did not consistently translate into larger gains in training reward. Code showed the smallest improvement in EV but the largest gain in within-task trajectory ranking.</p>
+<p>With the actor and trajectories fixed, switching critics changed raw advantages mainly through shifts in trajectory means. Zero-reward attempts accounted for a larger share of the batch gradient projection in all three domains. In Code and Terminal, changes in gradient magnitude explained nearly all of this increase. Together, these results show that the privileged critic gives greater relative weight to negative feedback from zero-reward attempts in the actor’s policy gradient.</p>
+<h3>Limitations.</h3>
+<p>Our experiments cover three agent domains with a single model size and PPO configuration and one training run per method per domain. Future work could examine how well these findings generalize across model sizes and training configurations. It could also isolate the effects of different evaluation formats and quantify the trade-off between additional critic computation and rollout savings at matched held-out performance.</p>
+<h3>Conclusion.</h3>
+<p>Across Work General, Code, and Terminal, we varied only whether the critic used the criteria that determined the terminal reward. Privileged PPO improved scores on all five held-out benchmarks without changing the actor’s inputs or inference procedure. It also reached the same training reward targets with <strong>10.4%–18.7% fewer rollouts</strong>. These results show that the rubrics, tests, and scripts already used to score completed tasks can also guide value estimation throughout an agent’s interactions.</p>
+</section>
+<section id="cite">
+<h2>Cite</h2>
+<p>BibTeX citation coming soon.</p>
+</section>
+<section id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-1"><a href="#cit-1" aria-label="Return to citation 1">[1]</a><span>Penghui Qi, Xiangxin Zhou, and Wee Sun Lee. 2026. <a href="https://arxiv.org/abs/2608.23566">Best Practice Critic Optimization</a>. arXiv:2608.23566.</span></li>
+<li id="ref-2"><a href="#cit-2" aria-label="Return to citation 2">[2]</a><span>Tianci Liu, Ran Xu, Tony Yu, Ilgee Hong, Carl Yang, Tuo Zhao, and Haoyu Wang. <a href="https://doi.org/10.18653/v1/2026.acl-long.791">OpenRubrics: Towards Scalable Synthetic Rubric Generation for Reward Modeling and LLM Alignment</a>. ACL 2026.</span></li>
+<li id="ref-3"><a href="#cit-3" aria-label="Return to citation 3">[3]</a><span>Siddarth Venkatraman, Matthieu Dinot, and Laurence Aitchison. 2026. <a href="https://arxiv.org/abs/2608.16739">Le Critique: Privileged Value Functions for LLM Reinforcement Learning</a>. arXiv:2608.16739.</span></li>
+<li id="ref-4"><a href="#cit-4" aria-label="Return to citation 4">[4]</a><span>Jason Wei, George Pu, Jingxuan Fan, Yuan Emily Xue, and Yuan Christy Li. 2026. <a href="https://arxiv.org/abs/2611.32013">To Critic Or Not To Critic</a>. arXiv:2611.32013.</span></li>
+<li id="ref-5"><a href="#cit-5" aria-label="Return to citation 5">[5]</a><span>Lerrel Pinto, Marcin Andrychowicz, Peter Welinder, Wojciech Zaremba, and Pieter Abbeel. 2017. <a href="https://arxiv.org/abs/1710.06542">Asymmetric Actor Critic for Image-Based Robot Learning</a>. arXiv:1710.06542.</span></li>
+<li id="ref-6"><a href="#cit-6" aria-label="Return to citation 6">[6]</a><span>Yifei Zhou, Song Jiang, Yuandong Tian, Jason Weston, Sergey Levine, Sainbayar Sukhbaatar, and Xian Li. 2025. <a href="https://arxiv.org/abs/2503.15478">SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks</a>. arXiv:2503.15478.</span></li>
+<li id="ref-7"><a href="#cit-7" aria-label="Return to citation 7">[7]</a><span>Rohin Manvi, Joey Hong, Kevin Frans, and Sergey Levine. 2026. <a href="https://arxiv.org/abs/2611.35388">Token-Level Credit Assignment via In-Context Value Learning</a>. arXiv:2611.35388.</span></li>
+<li id="ref-8"><a href="#cit-8" aria-label="Return to citation 8">[8]</a><span>Xinyu Zhu, Mengzhou Xia, Zhepei Wei, Wei-Lin Chen, Danqi Chen, and Yu Meng. <a href="https://arxiv.org/abs/2506.01347">The Surprising Effectiveness of Negative Reinforcement in LLM Reasoning</a>. NeurIPS 2025.</span></li>
+<li id="ref-9"><a href="#cit-9" aria-label="Return to citation 9">[9]</a><span>Xinyu Tang, Yuliang Zhan, Zhixun Li, Xin Zhao, Zhenduo Zhang, Zujie Wen, Zhiqiang Zhang, and Jun Zhou. <a href="https://doi.org/10.18653/v1/2026.acl-long.134">Rethinking Sample Polarity in Reinforcement Learning with Verifiable Rewards</a>. ACL 2026.</span></li>
+</ol>
+</section>
+</article>
+</main>
+<footer class="wrap">Accio Lab Paper ↗<a href="#top" style="margin-left:0">Back to top ↑</a></footer>
+<script>
+for(const [side,svg] of [...document.querySelectorAll('.art')].entries()){
+ let paths='';
+ for(let i=-9;i<=9;i++){
+  const y=260+25*i, end=280+8*i, c=(i===-2||i===3)?'#e75a24':'#26639c';
+  paths+='<path d="M-10 '+y+' C 120 '+y+' 143 '+end+' 252 '+end+' S 340 '+(end-85)+' 420 '+(end-85)+'" fill="none" stroke="'+c+'" stroke-width="'+(i===-2||i===3?2:1)+'" opacity="'+(i===-2||i===3?.9:.27)+'"/>';
+ }
+ svg.innerHTML=paths;
+ for(const [i,dist] of [[1,.12],[4,.37],[7,.26],[10,.46],[12,.17],[12,.52],[15,.3],[17,.11]]){
+  const line=svg.children[i],p=line.getPointAtLength(line.getTotalLength()*dist);
+  const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);dot.setAttribute('r',i===7||i===12?5:3);
+  dot.setAttribute('fill',line.getAttribute('stroke'));svg.appendChild(dot);
+ }
+}
+const cover=document.querySelector('header'), art=cover.querySelector('.cover-art');
+const choices=[...document.querySelectorAll('.switcher button')];
+function drawCover(){
+ const mode=cover.classList.contains('critic')?'critic':cover.classList.contains('accio')?'brand':cover.className;
+ if(!mode||mode==='original')return;
+ const {width:w,height:h}=art.getBoundingClientRect();
+ if(!w||!h)return;
+ const mobile=innerWidth<=700;
+ art.setAttribute('viewBox','0 0 '+w+' '+h);
+ const fix=v=>v.toFixed(2),pi=Math.PI;
+ let markup='';
+ function curve(fn,start=0,end=1){
+   let d='';
+   for(let j=0;j<=140;j++){
+     let x=start+(end-start)*j/140;
+     d+=(j?'L':'M')+fix(w*x)+' '+fix(h*fn(x));
+   }
+   return d;
+ }
+ if(mode==='critic'){
+   markup='<defs><linearGradient id="ridgeInk"><stop stop-opacity="0"/><stop offset=".33"/><stop offset="1" stop-opacity=".78"/></linearGradient></defs>';
+   for(let n=0;n<23;n++){
+     const t=n/22;
+     const y=mobile?-.10:0;
+     const peak=.56+.12*t;
+     const d=curve(x=>y+.81+.16*t-.095*x-.48*(1-.49*t)*Math.exp(-Math.pow(Math.abs((x-peak)/(.157+.054*t)),1.6))+.036*Math.sin(10*x-2*t)-.09*Math.exp(-Math.pow((x-1.06)/.16,2)));
+     markup+=`<path d="${d}" fill="none" stroke="url(#ridgeInk)" stroke-width="${n===7?1.8:.82}" opacity="${n===7?.92:.39}"/>`;
+   }
+ }else if(mode==='brand'){
+   // The peak and inner slope share an axis, echoing the lab's A.
+   const scale=Math.min(w/620,h/470), x=w*(mobile?.54:.55), y=h-445*scale;
+   markup=`<defs>
+     <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#ee9865"/><stop offset="1" stop-color="#ffe4b7"/></linearGradient>
+     <linearGradient id="glacier" x2="0" y2="1"><stop stop-color="#00a4ec"/><stop offset=".5" stop-color="#69e5ca"/><stop offset="1" stop-color="#faf9f3"/></linearGradient>
+     <linearGradient id="edge"><stop offset=".03" stop-color="#faf9f3"/><stop offset=".23" stop-color="#faf9f3" stop-opacity="0"/></linearGradient>
+   </defs><g transform="translate(${x} ${y}) scale(${scale})">
+   <circle cx="98" cy="122" r="82" fill="url(#dawn)"/>`;
+   for(let j=0;j<17;j++){
+     const dy=9+4*j,dx=Math.sqrt(82*82-dy*dy);
+     markup+='<path d="M'+(98-dx)+' '+(122+dy)+'h'+(2*dx)+'" stroke="#faf9f3" stroke-width="'+(.45+j*.072)+'"/>';
+   }
+   // Distant contour lines.
+   for(let j=0;j<34;j++){
+     markup+=`<path d="M-770 ${299+j*6} C-420 ${286+j*6} -325 ${398+j*5} -215 ${237+j*6} S-112 ${295+j*3} -7 ${303+j*4} S168 ${130+j*6} 224 ${185+j*5} S360 ${260+j*5} 490 ${96+j*6}" fill="none" stroke="#658e8a" stroke-width=".8" opacity=".49"/>`;
+   }
+   function ridgeLine(t){
+     const top=43+t*154, bend=11-5*t;
+     return `M-800 ${374+145*t} C-420 ${355+167*t} -301 ${414+141*t} -217 ${365+172*t} C-133 ${316+177*t} -96 ${top+190} ${-bend} ${top+20} Q0 ${top+20-2*bend} ${bend} ${top+20} C96 ${top+190} ${136-3*t} ${354+152*t} 237 ${324+159*t} S373 ${175+224*t} 680 ${245+192*t}`;
+   }
+   markup+='<path fill="#faf9f3" d="'+ridgeLine(0)+'V750H-800Z"/>';
+   for(let j=0;j<=30;j++){
+     markup+='<path d="'+ridgeLine(j/30)+'" fill="none" stroke="#0c343b" stroke-width="'+(j===0?2.4:1.28)+'"/>';
+   }
+   markup+='<path d="M0 236 L99 445H-99Z" fill="url(#glacier)"/>';
+   for(let i=0;i<26;i++){
+     const z=242+i*8;
+     markup+=`<path d="M-95 ${z+205}L0 ${z}L95 ${z+205}" stroke="#faf9f3" opacity=".68" stroke-width=".85" fill="none"/>`;
+   }
+   markup+='</g><rect width="100%" height="100%" fill="url(#edge)"/>';
+ }else if(mode==='ridge'){
+   const cx=w*.633,cy=h*(mobile?.31:.30),radius=Math.min(w*.123,h*.198);
+   markup='<defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ee6036"/><stop offset="1" stop-color="#ffc375"/></linearGradient><linearGradient id="fade"><stop stop-color="#fbf7ed"/><stop offset=".26" stop-color="#fbf7ed" stop-opacity="0"/></linearGradient></defs>';
+   markup+='<circle cx="'+cx+'" cy="'+cy+'" r="'+radius+'" fill="url(#sun)"/>';
+   const layers=[
+    [x=>.79-.45*x+.077*Math.sin(9*x-.9)+.014*Math.sin(36*x)+.042*Math.sin(17*x), '#f6edda','#ce8157',35],
+    [x=>.95-.39*x+.115*Math.sin(8*x+2.35)+.019*Math.cos(24*x), '#f3efde','#7a9991',37],
+    [x=>1.12-.62*x+.14*Math.sin(6.6*x-2.7)+.026*Math.sin(20*x), '#e0e6d9','#376c70',46],
+    [x=>1.16-.43*x+.09*Math.cos(8*x+1)+.018*Math.sin(21*x), '#144553','#80b4ab',45]
+   ];
+   layers.forEach(([shape,fill,line,count],i)=>{
+     const fn=x=>shape(x)-(mobile?.115:0);
+     markup+='<path fill="'+fill+'" d="'+curve(fn)+'L'+w+' '+h+'H0Z"/>';
+     for(let n=0;n<count;n++){
+       const t=n/count;
+       let path=curve(x=>fn(x)*(1-t*.64)+t*(.98+.08*Math.sin(8*x+3*i)+.056*Math.sin(7*t+5*x)));
+       markup+='<path fill="none" stroke="'+line+'" opacity="'+(i===3?.82:.76)+'" stroke-width="'+(n===0?1.3:.78)+'" d="'+path+'"/>';
+     }
+   });
+   if(!mobile)markup+='<rect width="100%" height="100%" fill="url(#fade)"/>';
+ }else{
+   for(let i=0;i<62;i++){
+     const t=i/61;
+     const d=curve(x=>{
+       const side=Math.pow(Math.abs(2*x-1),2.6);
+       return (mobile?.46:.93)+t*(mobile?.59:.14)+side*(mobile?.21:.53)*(Math.cos(9*x+3.6*t)-1.06)+.042*Math.sin(13*x+4*t)+.022*Math.sin(20*x-6*t);
+     });
+     const gold=i===14||i===46;
+     markup+='<path d="'+d+'" fill="none" stroke="'+(gold?'#ffc18a':i<30?'#59d6c4':'#87bbeb')+'" stroke-width="'+(gold?1.8:.8)+'" opacity="'+(gold?.9:.32+.22*Math.sin(t*pi))+'"/>';
+   }
+ }
+ art.innerHTML=markup;
+}
+function showCover(mode){
+ if(!choices.some(b=>b.dataset.mode===mode))return;
+ document.body.dataset.cover=mode;
+ cover.className=mode==='accio'?'ridge accio critic':mode==='brand'?'ridge accio':mode;
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ drawCover();
+}
+const previewMode=new URLSearchParams(location.search).get('cover');
+if(previewMode && (previewMode!=='accio'||location.search.includes('compare=1')))showCover(previewMode);
+else{cover.className='ridge accio critic';drawCover()}
+choices.forEach(b=>b.addEventListener('click',()=>{
+ const url=new URL(location.href);
+ url.searchParams.set('compare','1');url.searchParams.set('cover',b.dataset.mode);url.hash='';
+ history.replaceState(null,'',url);
+ showCover(b.dataset.mode);
+ window.scrollTo(0,0);
+}));
+window.addEventListener('resize',drawCover);
+const contents = [...document.querySelectorAll('#contents a')];
+const targets = contents.map(a => document.getElementById(a.hash.slice(1)));
+function markSection(){
+ let active = 0;
+ targets.forEach((node,i)=>{if(node.getBoundingClientRect().top <= 100) active=i});
+ if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2) active=targets.length-1;
+ contents.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+window.addEventListener('scroll',markSection,{passive:true});
+window.addEventListener('resize',markSection);
+window.addEventListener('load',markSection);
+markSection();
+</script>
+</body></html>
