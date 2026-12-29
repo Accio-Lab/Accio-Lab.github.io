@@ -100,6 +100,10 @@ td:last-child{color:var(--accent);font-weight:600}
 tbody th[scope="rowgroup"]{background:#ededed;text-align:left;padding:4px 8px;font-weight:700;border-bottom:0}
 tbody+tbody{border-top:1px solid #9aa2aa}
 main .note{margin:6px 0 16px}
+#method .values{display:grid;grid-template-columns:max-content 1fr;gap:.5em 1.5em;align-items:baseline;margin:1em 0}
+#method .values dt{font-weight:600}
+#method .values dd{margin:0;font:1.12em/1.5 Georgia,serif;text-align:left}
+@media(max-width:560px){#method .values{grid-template-columns:1fr;gap:.25em}#method .values dd{margin-bottom:.5em}}
 #contents{display:none}
 @media(min-width:1320px){
 /* Align the desktop masthead with the contents link text (1px rule + 13px inset). */
@@ -228,16 +232,17 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 .affiliations div{padding-left:1.1em;text-indent:-1.1em;text-wrap:pretty}
 .affiliations sup{margin-right:.42em}
 .author-note{margin-top:6px;font-style:italic}
-.critic .hero h1{max-width:min(60%,760px);font-size:clamp(31px,3vw,44px)}
-.critic .hero h1 span{font-size:1.55em;margin:3px 0 5px}
+.critic .hero h1{max-width:min(60%,760px);font-size:clamp(30px,2.8vw,41px);line-height:1.12;letter-spacing:-.022em}
+.critic .hero h1 span{font-size:1.68em;line-height:1.1;letter-spacing:-.035em;word-spacing:.075em;margin:.09em 0 .12em}
+.critic .hero h1 em{letter-spacing:-.025em;color:#216c68}
 @media(min-width:701px) and (max-width:1099px){
 .critic .hero h1,.hero .byline,.critic .hero p{max-width:53%}
-.critic .hero h1{font-size:3.25vw}
+.critic .hero h1{font-size:3.1vw}
 .critic .cover-art{width:46%}
 }
 @media(max-width:700px){
 .critic .hero h1,.hero .byline{max-width:none}
-.critic .hero h1{font-size:clamp(24px,6.35vw,34px)}
+.critic .hero h1{font-size:min(6vw,34px)}
 .affiliations,.author-note{font-size:13px}
 }
 .ridge .hero h1{margin-bottom:20px}
@@ -254,8 +259,10 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 #cite h2{margin:0 0 8px}
 #cite p{margin:0;color:var(--muted);font-style:italic}
 .citation{font-size:.85em;white-space:nowrap;scroll-margin-top:90px}
+main td a{color:var(--accent)}
+main td a:hover{text-decoration:underline}
 #references ol{list-style:none;padding:0;font-size:.91em}
-#references li{display:grid;grid-template-columns:2em minmax(0,1fr);text-align:justify;text-align-last:start;padding:0;margin:14px 0;scroll-margin-top:32px}
+#references li{display:grid;grid-template-columns:2.5em minmax(0,1fr);text-align:justify;text-align-last:start;padding:0;margin:14px 0;scroll-margin-top:32px}
 #references li>span{hyphens:auto;hyphenate-limit-chars:7 3 3;text-wrap:pretty}
 #references li>a{font-variant-numeric:tabular-nums}
 #references li:target{background:#eef6f5}
@@ -325,10 +332,10 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 <figcaption><span class="ref">Figure 1.</span> <b>Privileged PPO for long-horizon agents.</b> (a) Overview of Privileged PPO. Only the critic receives the evaluation criteria. (b) Training reward by domain. (c) Mean gains in critic EV and training reward over Standard PPO. (d) Scores on five benchmarks.</figcaption>
 </figure>
 <h2 id="introduction">Introduction</h2>
-<p>Language model agents gather information, call tools and revise their plans over many turns. In reinforcement learning, a single reward at the end may be the only feedback for all those decisions. Group Relative Policy Optimization (GRPO) estimates advantages by comparing rewards across attempts at the same task, which can be expensive when each attempt requires many tool calls. Proximal Policy Optimization (PPO) can learn from one attempt per task. Its critic estimates the expected terminal reward from the interaction history. Those estimates shape the feedback the actor receives.</p>
+<p>Language model agents gather information, call tools and revise their plans over many turns. In reinforcement learning, a single reward at the end may be the only feedback for all those decisions. Group Relative Policy Optimization (GRPO)&nbsp;<a class="citation" id="cit-1" href="#ref-1">[1]</a> estimates advantages by comparing rewards across attempts at the same task, which can be expensive when each attempt requires many tool calls. Proximal Policy Optimization (PPO)&nbsp;<a class="citation" id="cit-2" href="#ref-2">[2]</a> can learn from one attempt per task. Its critic estimates the expected terminal reward from the interaction history. Those estimates shape the feedback the actor receives.</p>
 <p>What can the critic infer from the interaction history alone? The prompt may leave the scoring criteria and their weights implicit. Without intermediate rewards, the critic must piece together evidence across turns to judge progress. Later tool calls can compound an early mistake or reveal it in time to correct it. In <a href="#invoice">a financial reconciliation task</a>, an agent found a duplicate payment but overstated its value. The critic had to estimate how much credit the discovery earned, how the error would affect the balance and whether the agent would catch it before submitting the report.</p>
-<p>Training environments already encode the scoring criteria. Yet prior work leaves open whether sharing them with the critic helps the actor learn. BPCO&nbsp;<a class="citation" id="cit-1" href="#ref-1">[1]</a> found that reference answers improved critic explained variance (EV) and AIME 2025 accuracy after training on DeepScaleR. Grading rubrics raised EV without improving training reward on OpenRubrics&nbsp;<a class="citation" id="cit-2" href="#ref-2">[2]</a>. Le Critique&nbsp;<a class="citation" id="cit-3" href="#ref-3">[3]</a> reported its largest gain from privileged inputs in multi-turn Sudoku, where the critic saw the solved grid. The authors discussed rubrics but did not test them as critic inputs. Wei et al.&nbsp;<a class="citation" id="cit-4" href="#ref-4">[4]</a> found little change in math accuracy despite higher EV near the end of responses. Their terminal experiments compared PPO with GRPO but did not isolate the effect of giving the PPO critic grading tests and target states.</p>
-<p><em>Can task evaluation criteria help critics estimate returns more accurately and improve policy performance and sample efficiency in long-horizon agent tasks, <strong>where sparse and delayed rewards make it difficult to assess progress across multiple turns</strong>?</em></p>
+<p>Training environments already encode the scoring criteria. Yet prior work leaves open whether sharing them with the critic helps the actor learn. BPCO&nbsp;<a class="citation" id="cit-3" href="#ref-3">[3]</a> found that reference answers improved critic explained variance (EV) and AIME 2025 accuracy after training on DeepScaleR. On OpenRubrics&nbsp;<a class="citation" id="cit-4" href="#ref-4">[4]</a>, BPCO&nbsp;<a class="citation" href="#ref-3">[3]</a> found that grading rubrics improved EV without improving training reward. Le Critique&nbsp;<a class="citation" id="cit-5" href="#ref-5">[5]</a> reported its largest gain from privileged inputs in multi-turn Sudoku, where the critic saw the solved grid. The authors discussed rubrics but did not test them as critic inputs. Wei et al.&nbsp;<a class="citation" id="cit-6" href="#ref-6">[6]</a> found little change in math accuracy despite higher EV near the end of responses. Their terminal experiments compared PPO with GRPO but did not isolate the effect of giving the PPO critic grading tests and target states.</p>
+<p><em>Can task evaluation criteria help critics estimate returns more accurately and improve policy performance and sample efficiency in long-horizon agent tasks, <strong>where sparse and delayed rewards make it difficult for critics to estimate returns from interaction histories alone</strong>?</em></p>
 <p>To answer this question, we compared Standard PPO and <strong>Privileged PPO</strong> across three domains. Both use the same criteria to score a completed attempt. We varied only whether the critic could also use those criteria to estimate returns from the interaction history. In Work General, the privileged critic sees the grading rubric. In Code, it sees the test command and test patch. In Terminal, it sees the test command and verification script.</p>
 <p>Consider the duplicate payment again. The interaction history shows that the agent found the duplicate. The rubric tells the critic how much credit that discovery earns and which parts of the final report still matter. In our PPO setup, each token’s raw advantage equals the terminal reward minus the value predicted just before that token. Even when the final score stays fixed, a different value estimate changes the feedback the actor receives. The actor sees only its interaction history during training and deployment. Privileged PPO reuses the existing criteria without additional annotations or rollouts and leaves actor inference unchanged.</p>
 <p>With matched rollout budgets, Privileged PPO improved mean critic EV and mean training reward in all three domains. It outperformed Standard PPO by 0.76–3.37 points on five held-out benchmarks and reached the same training reward targets with 10.4%–18.7% fewer rollouts. The privileged critic also ranked two attempts at the same task more accurately, even though both attempts shared the same evaluation criteria.</p>
@@ -344,49 +351,54 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 </section>
 <section id="method">
 <h2>Privileged value estimation</h2>
-<p>In asymmetric actor–critic methods, the critic can use information hidden from the actor&nbsp;<a class="citation" id="cit-5" href="#ref-5">[5]</a>. SWEET-RL&nbsp;<a class="citation" id="cit-6" href="#ref-6">[6]</a> uses this approach to provide step-level feedback on collaborative tasks. Manvi et al.&nbsp;<a class="citation" id="cit-7" href="#ref-7">[7]</a> give the critic other scored attempts at the same prompt. In Privileged PPO, the critic receives the evaluation criteria fixed before the episode. It never receives the evaluator’s verdict on the current attempt as an input.</p>
+<p><strong>Privileged PPO gives the critic the evaluation criteria already used to compute terminal rewards.</strong> Both methods use the same actor inputs and scoring procedure. The standard critic estimates the expected terminal reward <i>R</i> from the interaction history <i>hₜ</i> alone. The privileged critic also conditions on the task’s evaluation criteria <i>z</i>.</p>
+<dl class="values">
+<dt>Standard PPO</dt><dd><i>V</i><sup>π</sup>(<i>hₜ</i>) = 𝔼<sub>π</sub>[<i>R</i> ∣ <i>hₜ</i>]</dd>
+<dt>Privileged PPO</dt><dd><i>V</i><sup>π</sup>(<i>hₜ</i>, <i>z</i>) = 𝔼<sub>π</sub>[<i>R</i> ∣ <i>hₜ</i>, <i>Z</i> = <i>z</i>]</dd>
+</dl>
+<p>In asymmetric actor–critic methods, the critic can use information hidden from the actor&nbsp;<a class="citation" id="cit-7" href="#ref-7">[7]</a>. SWEET-RL&nbsp;<a class="citation" id="cit-8" href="#ref-8">[8]</a> uses this approach to provide step-level feedback on collaborative tasks. Manvi et al.&nbsp;<a class="citation" id="cit-9" href="#ref-9">[9]</a> give the critic other scored attempts at the same prompt. In Privileged PPO, the critic receives the evaluation criteria fixed before the episode.</p>
 <p>The information available to the privileged critic depends on the task. It reads the rubric in Work General, the test command and test patch in Code, or the test command and verification script in Terminal. The actor sees only its interaction history, during training and at deployment.</p>
 <figure class="paperfig f2">
 <a href="figure-2.png"><img src="figure-2.png" alt="The actor and environment share a rollout. Both variants use the evaluator, and only the privileged critic sees the criteria through the blue arrow."></a>
 <figcaption><span class="ref">Figure 2.</span> <b>Standard PPO and Privileged PPO.</b> Both use the same evaluation criteria to compute the terminal reward. Only the privileged critic receives these criteria as input.</figcaption>
 </figure>
-<p>The actor and critic are separate models. For a complete episode with a single terminal reward and γ = λ<sub>GAE</sub> = λ<sub>target</sub> = 1, each agent-generated token’s raw advantage is <i>Aₜ = R − vₜ</i>, where <i>vₜ</i> is the critic’s prediction just before that token. On an attempt that earns zero, a higher prediction makes the raw advantage more negative. That is how the grading criteria can change the feedback the actor receives.</p>
+<p><strong>Privileged information can reshape the actor’s policy gradient by changing the overall learning signal assigned to individual trajectories, even when their terminal rewards remain unchanged.</strong> In our setup, the actor and critic are separate models. We use generalized advantage estimation (GAE)&nbsp;<a class="citation" id="cit-10" href="#ref-10">[10]</a> with γ = λ<sub>GAE</sub> = λ<sub>target</sub> = 1. For a complete episode with a single terminal reward, each agent-generated token’s raw advantage is <i>Aₜ = R − vₜ</i>, where <i>vₜ</i> is the critic’s prediction just before that token. On an attempt that earns zero, a higher prediction makes the raw advantage more negative.</p>
 </section>
 <section id="results">
 <h2>How do privileged critics affect policy learning?</h2>
-<p>We started each run from MiMo-V2.6-Distill-Qwen-9B and trained separately on each domain. We used <a href="https://github.com/Accio-Lab/Dressage">Dressage</a> for multi-turn rollouts and PPO training. Both variants used a 10-step critic warm-up, one rollout per prompt and 128 rollouts per batch. Both bounded critic predictions to the interval (0, 1). We reused the existing criteria without collecting extra annotations. We evaluated both policies without their critics.</p>
+<p>We initialized each run from <a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B">MiMo-V2.6-Distill-Qwen-9B</a>&nbsp;<a class="citation" id="cit-11" href="#ref-11">[11]</a> and trained separately on each domain. We used the General and Code subsets of <a href="https://huggingface.co/datasets/XiaomiMiMo/MiMo-V2.6-RL-oss">MiMo-V2.6-RL-oss</a> for Work General and Code, respectively, and TMax&nbsp;<a class="citation" id="cit-12" href="#ref-12">[12]</a> for Terminal. We used <a href="https://github.com/Accio-Lab/Dressage">Dressage</a>&nbsp;<a class="citation" id="cit-13" href="#ref-13">[13]</a> for multi-turn rollouts and PPO training. Both variants used a 10-step critic warm-up, one rollout per prompt and 128 rollouts per batch. Following BPCO&nbsp;<a class="citation" href="#ref-3">[3]</a>, we bounded critic predictions to the interval (0, 1) in both variants.</p>
 <table>
 <caption><span class="ref">Table 3.</span> Benchmark scores by domain. Base denotes MiMo-V2.6-Distill-Qwen-9B.</caption>
 <thead><tr><th>Benchmark</th><th>Base</th><th>Standard PPO</th><th>Privileged PPO</th><th>Gain (points)</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" colspan="5">Work General</th></tr>
-<tr><td>JobBench</td><td>17.1</td><td>19.2</td><td>22.2</td><td>+3.0</td></tr>
-<tr><td>OfficeQA Pro v1</td><td>21.1</td><td>25.6</td><td>26.3</td><td>+0.8</td></tr>
+<tr><td><a href="https://github.com/Job-Bench/job-bench-eval">JobBench</a></td><td>17.1</td><td>19.2</td><td>22.2</td><td>+3.0</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2603.08655">OfficeQA Pro v1</a></td><td>21.1</td><td>25.6</td><td>26.3</td><td>+0.8</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" colspan="5">Code</th></tr>
-<tr><td>SWE-bench Verified</td><td>64.2</td><td>65.6</td><td>66.6</td><td>+1.0</td></tr>
-<tr><td>SWE-bench Pro</td><td>45.0</td><td>46.2</td><td>47.6</td><td>+1.4</td></tr>
+<tr><td><a href="https://openai.com/index/introducing-swe-bench-verified/">SWE-bench Verified</a></td><td>64.2</td><td>65.6</td><td>66.6</td><td>+1.0</td></tr>
+<tr><td><a href="https://github.com/scaleapi/SWE-bench_Pro-os">SWE-bench Pro</a></td><td>45.0</td><td>46.2</td><td>47.6</td><td>+1.4</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" colspan="5">Terminal</th></tr>
-<tr><td>Terminal-Bench 2.1</td><td>36.0</td><td>49.4</td><td>52.8</td><td>+3.4</td></tr>
+<tr><td><a href="https://www.tbench.ai/news/terminal-bench-2-1">Terminal-Bench 2.1</a></td><td>36.0</td><td>49.4</td><td>52.8</td><td>+3.4</td></tr>
 </tbody></table>
 <p class="note">Gains use unrounded scores. We evaluate Work General at step 160 and Code and Terminal at step 150.</p>
 <h3 id="training">Work General: grading rubrics</h3>
-<p>The left panels track training reward. The right panels track explained variance (EV), a measure of how well the critic predicts differences in reward. We report mean gains over the training steps common to all three domains (steps 0–148). In Work General, giving the critic the rubric raised mean training reward by 0.0195 and mean EV by 0.0348.</p>
+<p>The left panels track training reward. The right panels track explained variance (EV), a measure of how well the critic predicts differences in reward. We report mean gains over the common training interval. In Work General, giving the critic the rubric raised mean training reward by 0.019 and mean EV by 0.035.</p>
 <figure class="curves" id="curves-work">
 <a href="work.png"><img src="work.png" alt="Work General training reward and critic explained variance for Standard and Privileged PPO"></a>
 <figcaption><span class="ref">Figure 3.</span> <b>Work General.</b> Training reward and critic EV on MiMo General.</figcaption>
 </figure>
 <h3>Code: functional tests</h3>
-<p>In Code, the gain in mean EV (+0.0129) was less than half that in Work General, yet mean training reward improved more (+0.0264). On SWE-bench Verified and SWE-bench Pro, Privileged PPO gained 1.0 and 1.4 points, respectively.</p>
+<p>In Code, the gain in mean EV (+0.013) was less than half that in Work General, yet the gain in mean training reward was larger (+0.026), corresponding to a 2.6 percentage point increase in training success. On SWE-bench Verified and SWE-bench Pro, Privileged PPO gained 1.0 and 1.4 points, respectively.</p>
 <figure class="curves" id="curves-code">
 <a href="code.png"><img src="code.png" alt="Code training reward and critic explained variance for Standard and Privileged PPO"></a>
 <figcaption><span class="ref">Figure 4.</span> <b>Code.</b> Training reward and critic EV on MiMo Code.</figcaption>
 </figure>
 <h3>Terminal: environment verification scripts</h3>
-<p>Terminal had the largest gain in mean EV (+0.0477). The verifier gives each attempt either zero or one, so a gain of 0.0569 in mean reward translates directly into a <strong>5.69 percentage point increase in training success</strong>.</p>
+<p>Terminal had the largest gains in mean EV (+0.048) and mean training reward (+0.057). Because the verifier assigns a reward of zero or one, the training success rate rose by <strong>5.7 percentage points</strong>.</p>
 <figure class="curves" id="curves-terminal">
 <a href="terminal.png?v=155"><img src="terminal.png?v=155" alt="Terminal training reward and critic explained variance for Standard and Privileged PPO"></a>
 <figcaption><span class="ref">Figure 5.</span> <b>Terminal.</b> Training reward and critic EV on TMax.</figcaption>
@@ -407,7 +419,7 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 <p class="note">Privileged PPO also qualified earlier in all three domains when we recomputed the targets using 10- and 30-step averaging windows.</p>
 <h3 id="ranking">Does privileged information improve within-task trajectory ranking?</h3>
 <p>Suppose a critic knows which bugs are easy to fix. It could explain a lot of the variation in reward while giving two very different patches for the same bug identical predictions. Can it also pick the better patch?</p>
-<p>Our analysis shows that the criteria add predictive information when they change the expected return given the critic’s representation of the history. To separate differences in task difficulty from differences in performance, we compared two attempts at each task with different final rewards.</p>
+<p>Evaluation criteria can improve value estimation by revealing information about the final reward that the critic cannot infer from the interaction history alone. To separate differences in task difficulty from differences in performance, we compared two attempts at each task with different final rewards.</p>
 <p>At step 150, both critics ranked the same 128 pairs per domain. A ranking is correct when the critic assigns a higher value to the attempt with the higher terminal reward. Ties receive half credit.</p>
 <p>Each turn is a sequence of tokens generated by the agent. <em>Final</em> uses the value just before the first token of each attempt’s last turn. <em>Matched</em> uses the value just before the same turn number in both attempts, taking the last turn of the attempt with fewer turns. <em>Mean</em> averages values over all agent-generated tokens.</p>
 <figure>
@@ -418,8 +430,8 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 <h3 id="advantages"><span id="gradients"></span>How does privileged information reshape the actor’s learning signals?</h3>
 <p>Most of the change in raw advantages comes from shifts in the mean advantage of each trajectory. At step 150, we evaluated both critics on the same trajectories sampled by the standard actor in each domain, without filtering by reward. With equal weight assigned to each trajectory, shifts in trajectory means account for 76.2% of the mean squared change in raw advantages in Work General, 83.5% in Code, and 76.5% in Terminal.</p>
 <p>In a separate gradient replay experiment, we held the step-150 standard actor and replay batches fixed and changed only the critic. We measured how much the gradients from zero-reward attempts contributed along the batch gradient direction before any optimizer update. These attempts account for a larger share of the batch gradient projection under the privileged critic in all three domains (Figure 8). The mean share rises from 61.51% to 83.54% in Work General, from 58.44% to 85.27% in Code, and from 72.73% to 95.93% in Terminal.</p>
-<p>In Code and Terminal, the share increases in every replay batch.</p>
-<p>On failed attempts (<i>R = 0</i>), higher value estimates give tokens more negative weights in the policy gradient (Section 4.3, Equation 10). Stronger negative feedback may discourage the actor from repeating unsuccessful strategies and leave more probability mass for alternatives. In mathematical reasoning, penalizing incorrect answers can shift probability toward other plausible solutions&nbsp;<a class="citation" id="cit-8" href="#ref-8">[8]</a> and encourage exploration of new reasoning paths&nbsp;<a class="citation" id="cit-9" href="#ref-9">[9]</a>.</p>
+<p>In Code and Terminal, the share increases in every replay batch. On the same trajectories, switching to the privileged critic also increases the mean gradient norm of failed attempts by <strong>28.5% in Code</strong> and <strong>35.1% in Terminal</strong>, while gradients on successful attempts weaken.</p>
+<p>On failed attempts (<i>R = 0</i>), higher value estimates give tokens more negative weights in the policy gradient (Section 4.3, Equation 10). Stronger negative feedback may discourage the actor from repeating unsuccessful strategies and leave more probability mass for alternatives. In mathematical reasoning, penalizing incorrect answers can shift probability toward other plausible solutions&nbsp;<a class="citation" id="cit-14" href="#ref-14">[14]</a> and encourage exploration of new reasoning paths&nbsp;<a class="citation" id="cit-15" href="#ref-15">[15]</a>.</p>
 <figure>
 <a href="projection.png"><img src="projection.png" alt="Zero-reward gradient projection shares increase from 61.51% to 83.54% in Work General, 58.44% to 85.27% in Code and 72.73% to 95.93% in Terminal."></a>
 <figcaption><span class="ref">Figure 8.</span> <b>Batch gradient decomposition under the standard and privileged critics.</b> (a) In each domain, gradients from zero-reward (orange) and nonzero-reward (gray) attempts sum to the batch gradient (navy). Orange segments show the mean projection shares of zero-reward attempts. Arrow angles are schematic. (b) We switch critics on identical attempts with the step-150 standard actor before any optimizer update. Each bar shows the mean across batches.</figcaption>
@@ -428,7 +440,7 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 <section id="cases">
 <h2>How privileged information helps the critic in three case studies</h2>
 <p>We picked one task per domain where Privileged PPO scored higher. To compare the critics, we replayed each recorded attempt with both critics at step 150, keeping every action and observation fixed.</p>
-<p class="note">Turns count assistant replies starting at 1, including the final answer. Brackets show zero-based message indices, counting system, user and tool messages as well. Ellipses mark omitted turns. Figure numbers link to the corresponding pages of the paper.</p>
+<p class="note">Turns count assistant replies starting at 1, including the final answer. Brackets show zero-based message indices, counting system, user and tool messages as well. Ellipses mark omitted turns.</p>
 <p class="note"><span>Work General</span></p>
 <h3 id="invoice">The privileged critic more accurately predicted the score for the incorrect answer.</h3>
 <p>A customer ledger listed the same September payment twice. Both agents found the duplicate. The Standard PPO agent converted 4,200,000 pence to <strong>£420,000</strong>, ten times the correct amount. It also reported £600,000 in valid receipts instead of £60,000. The resulting balance was −£475,000. The Privileged PPO agent reported the correct £65,000 due.</p>
@@ -452,7 +464,7 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 <a href="figure-13.png"><img src="figure-13.png" alt="Go scheduler patches and test outputs. Standard PPO rejects 1:00 while Privileged PPO accepts it as 01:00."></a>
 <figcaption><span class="ref">Figure 13.</span> <b>Code.</b> Standard PPO's new test passed because it expected the parser to reject <code>1:00</code>. The evaluator required the opposite behavior. Privileged PPO changed the parser to accept the input.</figcaption>
 </figure>
-<p>Either approach could prevent the crash. The regression tests settled the ambiguity by requiring the scheduler to <strong>accept single-digit hours</strong>, with or without seconds. Neither actor saw those tests. Just before the final answer, the value of the passing patch minus that of the failing patch changed from <strong>−0.0117 to +0.2092</strong> when we switched to the privileged critic.</p>
+<p>Either approach could prevent the crash. The regression tests settled the ambiguity by requiring the scheduler to <strong>accept single-digit hours</strong>, with or without seconds. Just before the final answer, the value of the passing patch minus that of the failing patch changed from <strong>−0.0117 to +0.2092</strong> when we switched to the privileged critic.</p>
 </section>
 <section id="discussion">
 <h2>Discussion and Conclusion</h2>
@@ -473,15 +485,21 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 <section id="references">
 <h2>References</h2>
 <ol>
-<li id="ref-1"><a href="#cit-1" aria-label="Return to citation 1">[1]</a><span>Penghui Qi, Xiangxin Zhou, and Wee Sun Lee. 2026. <a href="https://arxiv.org/abs/2608.23566">Best Practice Critic Optimization</a>. arXiv:2608.23566.</span></li>
-<li id="ref-2"><a href="#cit-2" aria-label="Return to citation 2">[2]</a><span>Tianci Liu, Ran Xu, Tony Yu, Ilgee Hong, Carl Yang, Tuo Zhao, and Haoyu Wang. <a href="https://doi.org/10.18653/v1/2026.acl-long.791">OpenRubrics: Towards Scalable Synthetic Rubric Generation for Reward Modeling and LLM Alignment</a>. ACL 2026.</span></li>
-<li id="ref-3"><a href="#cit-3" aria-label="Return to citation 3">[3]</a><span>Siddarth Venkatraman, Matthieu Dinot, and Laurence Aitchison. 2026. <a href="https://arxiv.org/abs/2608.16739">Le Critique: Privileged Value Functions for LLM Reinforcement Learning</a>. arXiv:2608.16739.</span></li>
-<li id="ref-4"><a href="#cit-4" aria-label="Return to citation 4">[4]</a><span>Jason Wei, George Pu, Jingxuan Fan, Yuan Emily Xue, and Yuan Christy Li. 2026. <a href="https://arxiv.org/abs/2611.32013">To Critic Or Not To Critic</a>. arXiv:2611.32013.</span></li>
-<li id="ref-5"><a href="#cit-5" aria-label="Return to citation 5">[5]</a><span>Lerrel Pinto, Marcin Andrychowicz, Peter Welinder, Wojciech Zaremba, and Pieter Abbeel. 2017. <a href="https://arxiv.org/abs/1710.06542">Asymmetric Actor Critic for Image-Based Robot Learning</a>. arXiv:1710.06542.</span></li>
-<li id="ref-6"><a href="#cit-6" aria-label="Return to citation 6">[6]</a><span>Yifei Zhou, Song Jiang, Yuandong Tian, Jason Weston, Sergey Levine, Sainbayar Sukhbaatar, and Xian Li. 2025. <a href="https://arxiv.org/abs/2503.15478">SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks</a>. arXiv:2503.15478.</span></li>
-<li id="ref-7"><a href="#cit-7" aria-label="Return to citation 7">[7]</a><span>Rohin Manvi, Joey Hong, Kevin Frans, and Sergey Levine. 2026. <a href="https://arxiv.org/abs/2611.35388">Token-Level Credit Assignment via In-Context Value Learning</a>. arXiv:2611.35388.</span></li>
-<li id="ref-8"><a href="#cit-8" aria-label="Return to citation 8">[8]</a><span>Xinyu Zhu, Mengzhou Xia, Zhepei Wei, Wei-Lin Chen, Danqi Chen, and Yu Meng. <a href="https://arxiv.org/abs/2506.01347">The Surprising Effectiveness of Negative Reinforcement in LLM Reasoning</a>. NeurIPS 2025.</span></li>
-<li id="ref-9"><a href="#cit-9" aria-label="Return to citation 9">[9]</a><span>Xinyu Tang, Yuliang Zhan, Zhixun Li, Xin Zhao, Zhenduo Zhang, Zujie Wen, Zhiqiang Zhang, and Jun Zhou. <a href="https://doi.org/10.18653/v1/2026.acl-long.134">Rethinking Sample Polarity in Reinforcement Learning with Verifiable Rewards</a>. ACL 2026.</span></li>
+<li id="ref-1"><a href="#cit-1" aria-label="Return to citation 1">[1]</a><span>Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, Y. K. Li, Y. Wu, and Daya Guo. 2024. <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>. arXiv:2402.03300.</span></li>
+<li id="ref-2"><a href="#cit-2" aria-label="Return to citation 2">[2]</a><span>John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov. 2017. <a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms</a>. arXiv:1707.06347.</span></li>
+<li id="ref-3"><a href="#cit-3" aria-label="Return to citation 3">[3]</a><span>Penghui Qi, Xiangxin Zhou, and Wee Sun Lee. 2026. <a href="https://arxiv.org/abs/2608.23566">Best Practice Critic Optimization</a>. arXiv:2608.23566.</span></li>
+<li id="ref-4"><a href="#cit-4" aria-label="Return to citation 4">[4]</a><span>Tianci Liu, Ran Xu, Tony Yu, Ilgee Hong, Carl Yang, Tuo Zhao, and Haoyu Wang. <a href="https://doi.org/10.18653/v1/2026.acl-long.791">OpenRubrics: Towards Scalable Synthetic Rubric Generation for Reward Modeling and LLM Alignment</a>. ACL 2026.</span></li>
+<li id="ref-5"><a href="#cit-5" aria-label="Return to citation 5">[5]</a><span>Siddarth Venkatraman, Matthieu Dinot, and Laurence Aitchison. 2026. <a href="https://arxiv.org/abs/2608.16739">Le Critique: Privileged Value Functions for LLM Reinforcement Learning</a>. arXiv:2608.16739.</span></li>
+<li id="ref-6"><a href="#cit-6" aria-label="Return to citation 6">[6]</a><span>Jason Wei, George Pu, Jingxuan Fan, Yuan Emily Xue, and Yuan Christy Li. 2026. <a href="https://arxiv.org/abs/2611.32013">To Critic Or Not To Critic</a>. arXiv:2611.32013.</span></li>
+<li id="ref-7"><a href="#cit-7" aria-label="Return to citation 7">[7]</a><span>Lerrel Pinto, Marcin Andrychowicz, Peter Welinder, Wojciech Zaremba, and Pieter Abbeel. 2017. <a href="https://arxiv.org/abs/1710.06542">Asymmetric Actor Critic for Image-Based Robot Learning</a>. arXiv:1710.06542.</span></li>
+<li id="ref-8"><a href="#cit-8" aria-label="Return to citation 8">[8]</a><span>Yifei Zhou, Song Jiang, Yuandong Tian, Jason Weston, Sergey Levine, Sainbayar Sukhbaatar, and Xian Li. 2025. <a href="https://arxiv.org/abs/2503.15478">SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks</a>. arXiv:2503.15478.</span></li>
+<li id="ref-9"><a href="#cit-9" aria-label="Return to citation 9">[9]</a><span>Rohin Manvi, Joey Hong, Kevin Frans, and Sergey Levine. 2026. <a href="https://arxiv.org/abs/2611.35388">Token-Level Credit Assignment via In-Context Value Learning</a>. arXiv:2611.35388.</span></li>
+<li id="ref-10"><a href="#cit-10" aria-label="Return to citation 10">[10]</a><span>John Schulman, Philipp Moritz, Sergey Levine, Michael Jordan, and Pieter Abbeel. 2015. <a href="https://arxiv.org/abs/1506.02438">High-Dimensional Continuous Control Using Generalized Advantage Estimation</a>. arXiv:1506.02438.</span></li>
+<li id="ref-11"><a href="#cit-11" aria-label="Return to citation 11">[11]</a><span>Xiaomi LLM-Core Team. 2026. <a href="https://arxiv.org/abs/2610.11959">MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement</a>. arXiv:2610.11959.</span></li>
+<li id="ref-12"><a href="#cit-12" aria-label="Return to citation 12">[12]</a><span>Hamish Ivison, Junjie Oscar Yin, Rulin Shao, Teng Xiao, Nathan Lambert, and Hannaneh Hajishirzi. 2026. <a href="https://arxiv.org/abs/2606.23321">TMax: A Simple Recipe for Terminal Agents</a>. arXiv:2606.23321.</span></li>
+<li id="ref-13"><a href="#cit-13" aria-label="Return to citation 13">[13]</a><span>Liangmeng Huang, Qingchuan Li, Hongwei Xue, Shilin Yan, and Dressage Contributors. 2026. <a href="https://github.com/Accio-Lab/Dressage">Dressage: Scalable RL for Any Agent and Any Sandbox</a>.</span></li>
+<li id="ref-14"><a href="#cit-14" aria-label="Return to citation 14">[14]</a><span>Xinyu Zhu, Mengzhou Xia, Zhepei Wei, Wei-Lin Chen, Danqi Chen, and Yu Meng. <a href="https://arxiv.org/abs/2506.01347">The Surprising Effectiveness of Negative Reinforcement in LLM Reasoning</a>. NeurIPS 2025.</span></li>
+<li id="ref-15"><a href="#cit-15" aria-label="Return to citation 15">[15]</a><span>Xinyu Tang, Yuliang Zhan, Zhixun Li, Xin Zhao, Zhenduo Zhang, Zujie Wen, Zhiqiang Zhang, and Jun Zhou. <a href="https://doi.org/10.18653/v1/2026.acl-long.134">Rethinking Sample Polarity in Reinforcement Learning with Verifiable Rewards</a>. ACL 2026.</span></li>
 </ol>
 </section>
 </article>
