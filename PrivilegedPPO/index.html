@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Privileged Critics for Long-Horizon Agent Reinforcement Learning · Accio Lab</title>
+<title>A Deep Dive into Privileged Critics for Agentic RL · Accio Lab</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#122844;--blue:#2166a8;--rust:#bd431b;--orange:#e75a24;--muted:#506278;--line:#d7dfe6;--paper:#fafbf9;--jade:#23635f;--lagoon:#266573}
@@ -219,7 +219,27 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 .critic .cover-art{width:calc(50% - min(9vw,105px))}
 }
 @media(max-width:900px){.ridge .hero p{text-align:left;text-wrap:pretty}}
-.hero .byline{font:italic 17px/1.4 Georgia,serif;color:inherit;opacity:.8;margin:-7px 0 18px}
+.hero .byline{max-width:min(60%,760px);margin:0 0 20px;color:#243f41}
+.hero .authors{font:clamp(16px,1.28vw,19px)/1.62 Georgia,serif;text-wrap:balance}
+.authors span{display:inline-block;white-space:nowrap}
+.byline sup{font:normal .7em/0 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:var(--jade);margin-left:.1em}
+.affiliations,.author-note{font-size:14px;line-height:1.5;color:#40575a}
+.affiliations{margin-top:10px}
+.affiliations div{padding-left:1.1em;text-indent:-1.1em;text-wrap:pretty}
+.affiliations sup{margin-right:.42em}
+.author-note{margin-top:6px;font-style:italic}
+.critic .hero h1{max-width:min(60%,760px);font-size:clamp(31px,3vw,44px)}
+.critic .hero h1 span{font-size:1.55em;margin:3px 0 5px}
+@media(min-width:701px) and (max-width:1099px){
+.critic .hero h1,.hero .byline,.critic .hero p{max-width:53%}
+.critic .hero h1{font-size:3.25vw}
+.critic .cover-art{width:46%}
+}
+@media(max-width:700px){
+.critic .hero h1,.hero .byline{max-width:none}
+.critic .hero h1{font-size:clamp(24px,6.35vw,34px)}
+.affiliations,.author-note{font-size:13px}
+}
 .ridge .hero h1{margin-bottom:20px}
 #cite{margin-top:38px;border-top:1px solid var(--line);padding-top:22px}
 .hero .links{flex-wrap:wrap;row-gap:10px}
@@ -250,8 +270,24 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 <svg class="cover-art" aria-hidden="true" preserveAspectRatio="none"></svg>
 <div class="wrap hero">
 <small>Accio Lab</small>
-<h1><span>Privileged <em>Critics</em></span> for Long-Horizon Agent<br>Reinforcement Learning</h1>
-<div class="byline">Working draft</div>
+<h1>A Deep Dive into <span>Privileged <em>Critics</em></span> for Agentic RL</h1>
+<div class="byline">
+<div class="authors"><span>Xintong Zhang<sup>1,2</sup></span>,
+<span>Yingqi Peng<sup>1</sup></span>,
+<span>Zicheng Liu<sup>1</sup></span>,
+<span>Wenhui Chen<sup>1</sup></span>,
+<span>Shuyi Ouyang<sup>1</sup></span>,
+<span>Zijian Zou<sup>1</sup></span>,
+<span>Guannan Zhang<sup>1</sup></span>,
+<span>Yuwei Wu<sup>2</sup></span>,
+<span>Zhi Gao<sup>2,†</sup></span>,
+<span>Hongwei Xue<sup>1,†</sup></span></div>
+<div class="affiliations">
+<div><sup>1</sup>Accio Team, Alibaba Group</div>
+<div><sup>2</sup>Beijing Key Laboratory of Intelligent Information Technology, School of Computer Science &amp; Technology, Beijing Institute of Technology</div>
+</div>
+<div class="author-note"><sup>†</sup> Corresponding authors.</div>
+</div>
 <p>In complex, long-horizon tasks, agents make many interdependent decisions before receiving a single terminal reward. To help the critic assess progress, <span>Privileged PPO</span> gives it access to the grading rubrics, functional tests, and verification scripts that determine this reward. The actor sees only its interaction history. Across <span>Work General</span>, Code, and Terminal, Privileged PPO outperformed Standard PPO by <span>0.76–3.37</span> points on five held-out benchmarks and reached the same training reward targets with <span>10.4%–18.7% fewer rollouts.</span></p>
 <div class="links"><a href="#method">Method<span aria-hidden="true"> ↓</span></a><a href="#results">Results<span aria-hidden="true"> ↓</span></a><a href="#analysis">Analysis<span aria-hidden="true"> ↓</span></a><a href="#cases">Cases<span aria-hidden="true"> ↓</span></a><a href="#cite">Cite<span aria-hidden="true"> ↓</span></a></div>
 </div>
@@ -359,7 +395,7 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 <section id="analysis">
 <h2>Analysis and Findings</h2>
 <h3 id="domains">Does privileged information improve both value estimation and policy learning across domains?</h3>
-<p>Privileged PPO achieves higher mean critic EV and training reward in all three domains. Across all five benchmarks, the gains range from 0.76 to 3.37 points. These gains require only a simple modification to the critic’s input, with no additional training rollouts or changes to the actor’s inference procedure.</p>
+<p>Privileged PPO achieves higher mean critic EV and training reward in all three domains. Across all five benchmarks, the gains range from 0.76 to 3.37 points.</p>
 <p>The gain in mean EV is nearly three times as large in Work General as in Code, yet the gain in mean training reward is smaller.</p>
 <h3 id="efficiency">Does privileged information improve training sample efficiency?</h3>
 <p>Privileged PPO used 13.25% fewer rollouts in Work General, 18.71% fewer in Code and 10.37% fewer in Terminal. In Code, Standard PPO needed 19,840 rollouts to reach the training reward target. Privileged PPO got there in 16,128. That saves <strong>3,712 attempts</strong>, each of which can involve editing files, running tests and inspecting the results.</p>
@@ -408,7 +444,7 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 <a href="figure-12.png"><img src="figure-12.png" alt="SQLite query plan. The two files contain the SQL command and the output rows, respectively."></a>
 <figcaption><span class="ref">Figure 12.</span> <b>Terminal.</b> Standard PPO saved the SQL command. Privileged PPO saved the execution plan returned by SQLite. Only the latter contained the keywords required by the verifier.</figcaption>
 </figure>
-<p>The Standard PPO attempt earned zero reward, so each token’s raw advantage equaled the negative of its predicted value. We replayed that failed attempt with both critics. Across the tokens of the final answer (turn 56), the mean raw advantage was −0.199 with the standard critic and −0.855 with the privileged critic. The negative feedback was <strong>4.3 times as strong</strong> in magnitude. This comparison alone cannot tell us whether the privileged critic identified the file error.</p>
+<p>The Standard PPO attempt earned zero reward, so each token’s raw advantage equaled the negative of its predicted value. We replayed that failed attempt with both critics. Across the tokens of the final answer (turn 56), the mean raw advantage was −0.199 with the standard critic and −0.855 with the privileged critic. The negative feedback was thus <strong>4.3 times as strong</strong> in magnitude.</p>
 <p class="note"><span>Code</span></p>
 <h3 id="scheduler">Only the privileged critic ranked the passing patch higher.</h3>
 <p>A Go scheduler crashed when a user entered <code>1:00</code>. The Standard PPO agent wrote a test that expected a format error. Its test passed. The Privileged PPO agent changed the parser so that <code>1:00</code> and <code>01:00</code> meant the same thing.</p>
@@ -421,7 +457,7 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 <section id="discussion">
 <h2>Discussion and Conclusion</h2>
 <h3>What can a critic learn from evaluation criteria?</h3>
-<p>A reference solution shows one way to complete a task. A rubric, test, or verification script specifies what the evaluator checks. In our experiments, both PPO variants used the same checks for scoring. The privileged critic ranked attempts at the same task more accurately even though those attempts shared the same criteria. This gain cannot be explained solely by distinguishing easy tasks from difficult ones.</p>
+<p>A reference solution shows one way to complete a task. A rubric, test, or verification script specifies what the evaluator checks. In our experiments, both PPO variants used the same checks for scoring. The privileged critic ranked attempts at the same task more accurately, showing that evaluation criteria help distinguish the relative quality of attempts even when task difficulty is held fixed.</p>
 <h3>From value estimation to policy learning.</h3>
 <p>Larger gains in critic EV did not consistently translate into larger gains in training reward. Code showed the smallest improvement in EV but the largest gain in within-task trajectory ranking.</p>
 <p>With the actor and trajectories fixed, switching critics changed raw advantages mainly through shifts in trajectory means. Zero-reward attempts accounted for a larger share of the batch gradient projection in all three domains. Together, these results show that the privileged critic gives greater relative weight to negative feedback from zero-reward attempts in the actor’s policy gradient.</p>
@@ -434,7 +470,17 @@ body[data-cover] .switcher{gap:1px;flex-wrap:wrap}
 <h2>Cite</h2>
 <p>Project page · Working draft</p>
 <pre><code>@misc{privilegedppo2026,
-  title = {Privileged Critics for Long-Horizon Agent Reinforcement Learning},
+  title = {{A Deep Dive into Privileged Critics for Agentic RL}},
+  author = {Zhang, Xintong and
+            Peng, Yingqi and
+            Liu, Zicheng and
+            Chen, Wenhui and
+            Ouyang, Shuyi and
+            Zou, Zijian and
+            Zhang, Guannan and
+            Wu, Yuwei and
+            Gao, Zhi and
+            Xue, Hongwei},
   year  = {2026},
   note  = {Working draft},
   url   = {https://accio-lab.github.io/PrivilegedPPO/}
