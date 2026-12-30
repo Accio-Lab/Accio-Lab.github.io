@@ -108,7 +108,7 @@ nav a[href="#join"],#join a{color:#00695b;font-weight:600}
 @media(max-width:430px){nav{gap:10px;font-size:12px}.brand{font-size:17px}.brand img{height:18px}header{flex-wrap:wrap;gap:10px}}
 
 #join{border-top:1px solid #263a40;margin-top:52px;padding:36px 0 20px}
-#join .jobs{display:grid;grid-template-columns:40% 1fr;gap:9%;margin-top:28px}
+#join .jobs{display:grid;grid-template-columns:36% minmax(0,1fr);gap:4%;margin-top:22px}
 #join li{font-size:clamp(18px,1.65vw,24px)}
 #join .apply p{font-size:17px;max-width:59ch}
 @media(max-width:700px){#join .jobs{display:block}#join .apply{margin-top:24px}}
@@ -241,10 +241,27 @@ header h1{font:inherit;letter-spacing:normal}
  .stage .copy h2,html:lang(zh) .stage .copy h2{font-size:clamp(62px,3.6vw,88px)}
  .stage .copy p{font-size:clamp(19px,1.2vw,26px);max-width:40ch}
  html:lang(zh) .stage .copy p{max-width:30em}
- .project p,#join .apply p{font-size:clamp(17px,1.1vw,24px)}
+ .project p{font-size:clamp(17px,1.1vw,24px)}
  .stage .read,nav,.links,#area button{font-size:clamp(15px,1vw,21px)}
  article{grid-template-columns:clamp(135px,8vw,195px) 1fr}
  article time,.venue,.copy small{font-size:15px}
+}
+
+#papers .links{display:grid;grid-template-columns:4.4em 4.3em 4.9em;gap:1em;align-items:baseline;justify-content:start}
+#papers .links a{justify-self:start}
+#join li{font-size:clamp(17px,1.1vw,21px);padding:7px 0}
+#join .apply>p,#join .email-template{display:grid;grid-template-columns:6.5em 1fr;gap:1em;align-items:baseline;font-size:clamp(16px,1vw,20px);line-height:1.45;margin:0 0 13px;max-width:none}
+#join .apply strong,#join .email-template>span{font:inherit;font-weight:500;color:#12604f}
+#join .email-template #subject-template{padding:0;margin:0;font:inherit;max-width:none;font-size:.91em}
+#join .apply a{justify-self:start}
+@media(max-width:1100px){
+ #join .jobs{grid-template-columns:35% minmax(0,1fr);gap:3%}
+ #join .apply>p,#join .email-template{grid-template-columns:5.8em 1fr;gap:.5em}
+}
+@media(max-width:840px){#join .jobs{display:block}#join .apply{margin-top:24px}}
+@media(max-width:460px){
+ #join .apply>p,#join .email-template{grid-template-columns:1fr;gap:2px}
+ #papers .links{font-size:13px;gap:.65em}
 }
 </style>
 </head>
@@ -371,10 +388,10 @@ header h1{font:inherit;letter-spacing:normal}
 </ul>
 </div>
 <div class="apply">
-<p><strong>Full-time applicants</strong> should have relevant research or engineering experience.</p>
-<p><strong>Interns</strong> can apply in any graduation year and must be available for at least three months. Interns work alongside full-time researchers on the same training and evaluation tasks.</p>
-<p>Send your CV to <a href="mailto:zhenzhen.zj@alibaba-inc.com?subject=Accio%20Lab%20%5BFull-time%2FInternship%5D%20-%20%5BName%5D%20-%20%5BInternship%20duration%5D%20-%20%5BGraduation%20date%5D%20-%20%5BRole%20of%20interest%5D">zhenzhen.zj@alibaba-inc.com</a>.</p>
-<div class="email-template"><span>Email subject template</span><p id="subject-template">Accio Lab [Full-time/Internship] - [Name] - [Internship duration] - [Graduation date] - [Role of interest]</p></div>
+<p><strong>Full-time</strong><span>Relevant research or engineering experience.</span></p>
+<p><strong>Internships</strong><span>At least 3 months, open to all graduation years.</span></p>
+<p><strong>Send CV</strong><a href="mailto:zhenzhen.zj@alibaba-inc.com?subject=Accio%20Lab%20%5BFull-time%2FInternship%5D%20-%20%5BName%5D%20-%20%5BDuration%5D%20-%20%5BGraduation%20date%5D%20-%20%5BRole%5D">zhenzhen.zj@alibaba-inc.com</a></p>
+<div class="email-template"><span>Subject</span><p id="subject-template">Accio Lab [Full-time/Internship] - [Name] - [Duration] - [Graduation date] - [Role]</p></div>
 </div>
 </div>
 </section>
@@ -396,7 +413,7 @@ filterPapers('');
 const stage = document.querySelector('.stage');
 const slides = stage.querySelector('.slides');
 const items = [...slides.children];
-const translations={"Accio Lab [Full-time/Internship] - [Name] - [Internship duration] - [Graduation date] - [Role of interest]":"Accio Lab社招/实习-姓名-实习时长-毕业时间-感兴趣的岗位方向","All": "全部", "Multimodal": "多模态", "A framework for training agents with reinforcement learning across different sandboxes.": "支持跨沙箱训练智能体的强化学习框架。", "A model trained with Dressage to work with documents, code, and tools.": "使用 Dressage 训练的模型，可处理文档、编写代码和调用工具。", "Dec 29, 2026": "2026年12月29日", "Nov 2, 2026": "2026年11月2日", "Sep 4, 2026": "2026年9月4日", "Jun 20, 2026": "2026年6月20日", "Dec 2026": "2026年12月", "Nov 2026": "2026年11月", "Oct 2026": "2026年10月", "Aug 2026": "2026年8月", "Apr 2026": "2026年4月", "Mar 2026": "2026年3月", "Feb 2026": "2026年2月", "Nov 2025": "2025年11月", "Publications": "研究论文", "Open source": "开源项目", "Join us": "加入我们", "News": "动态", "/   Research": "/   研究进展", "/   Careers": "/   团队招聘", "/   Model release": "/   模型发布", "/   Open source": "/   开源项目", "New paper on": "新论文发布", "Read the paper ↗": "阅读论文 ↗", "We’re hiring": "杭州团队", "in Hangzhou": "开放招聘", "View positions ↓": "查看岗位 ↓", "Introducing": "模型发布", "is open source": "正式开源", "Model weights ↗": "模型权重 ↗", "Technical report ↗": "技术报告 ↗", "Explore Dressage ↗": "了解 Dressage ↗", "All research areas": "全部研究方向", "Agentic RL": "智能体强化学习", "Multimodal reasoning": "多模态推理", "Evaluation": "评测", "Project": "项目主页", "Paper ↗": "论文 ↗", "Hangzhou · Full-time & internships": "杭州 · 社招与实习", "Training Infrastructure": "训练基础设施", "Agentic RL Infrastructure": "智能体强化学习基础设施", "RL Systems": "强化学习系统", "Agent Post-Training Algorithms": "智能体后训练算法", "Full-time applicants": "社招", "should have relevant research or engineering experience.": "需要具备相关研究或工程实践经验。", "Interns": "实习", "can apply in any graduation year and must be available for at least three months. Interns work alongside full-time researchers on the same training and evaluation tasks.": "不限毕业年份，需稳定实习至少 3 个月。实习生与正式员工共同参与模型训练和评测。", "Send your CV to": "简历请投至", "Email subject template": "邮件主题模板", "Accio Lab · Alibaba Group": "Accio Lab · 阿里巴巴集团", "Back to top ↑": "返回顶部 ↑", ".": "。", "Join us in Hangzhou": "杭州团队招聘", "Privileged PPO reaches the same training reward with 10.4%–18.7% fewer rollouts.": "达到相同训练奖励时，Privileged PPO 所需的 rollout 数量减少了 10.4%–18.7%。", "We’re hiring full-time researchers and interns in agent training and RL infrastructure.": "面向智能体后训练与强化学习基础设施等方向，开放社招和实习岗位。", "We released a 35B model that works with files, writes code, and uses tools.": "我们发布了 35B 模型 Occamy 1.0，支持处理文件、编写代码和调用工具。", "Our framework for training agents across different sandboxes is now open source.": "我们开源了 Dressage，支持在不同沙箱中训练智能体。"};
+const translations={"All": "全部", "Multimodal": "多模态", "A framework for training agents with reinforcement learning across different sandboxes.": "支持跨沙箱训练智能体的强化学习框架。", "A model trained with Dressage to work with documents, code, and tools.": "使用 Dressage 训练的模型，可处理文档、编写代码和调用工具。", "Dec 29, 2026": "2026年12月29日", "Nov 2, 2026": "2026年11月2日", "Sep 4, 2026": "2026年9月4日", "Jun 20, 2026": "2026年6月20日", "Dec 2026": "2026年12月", "Nov 2026": "2026年11月", "Oct 2026": "2026年10月", "Aug 2026": "2026年8月", "Apr 2026": "2026年4月", "Mar 2026": "2026年3月", "Feb 2026": "2026年2月", "Nov 2025": "2025年11月", "Publications": "研究论文", "Open source": "开源项目", "Join us": "加入我们", "News": "动态", "/   Research": "/   研究进展", "/   Careers": "/   团队招聘", "/   Model release": "/   模型发布", "/   Open source": "/   开源项目", "New paper on": "新论文发布", "Read the paper ↗": "阅读论文 ↗", "We’re hiring": "杭州团队", "in Hangzhou": "开放招聘", "View positions ↓": "查看岗位 ↓", "Introducing": "模型发布", "is open source": "正式开源", "Model weights ↗": "模型权重 ↗", "Technical report ↗": "技术报告 ↗", "Explore Dressage ↗": "了解 Dressage ↗", "All research areas": "全部研究方向", "Agentic RL": "智能体强化学习", "Multimodal reasoning": "多模态推理", "Evaluation": "评测", "Project": "项目主页", "Paper ↗": "论文 ↗", "Hangzhou · Full-time & internships": "杭州 · 社招与实习", "Training Infrastructure": "训练基础设施", "Agentic RL Infrastructure": "智能体强化学习基础设施", "RL Systems": "强化学习系统", "Agent Post-Training Algorithms": "智能体后训练算法", "Accio Lab · Alibaba Group": "Accio Lab · 阿里巴巴集团", "Back to top ↑": "返回顶部 ↑", ".": "。", "Join us in Hangzhou": "杭州团队招聘", "Privileged PPO reaches the same training reward with 10.4%–18.7% fewer rollouts.": "达到相同训练奖励时，Privileged PPO 所需的 rollout 数量减少了 10.4%–18.7%。", "We’re hiring full-time researchers and interns in agent training and RL infrastructure.": "面向智能体后训练与强化学习基础设施等方向，开放社招和实习岗位。", "We released a 35B model that works with files, writes code, and uses tools.": "我们发布了 35B 模型 Occamy 1.0，支持处理文件、编写代码和调用工具。", "Our framework for training agents across different sandboxes is now open source.": "我们开源了 Dressage，支持在不同沙箱中训练智能体。", "Full-time": "社招", "Relevant research or engineering experience.": "具备相关研究或工程实践经验。", "Internships": "实习", "At least 3 months, open to all graduation years.": "至少 3 个月，不限毕业年份。", "Send CV": "投递邮箱", "Subject": "邮件主题", "Accio Lab [Full-time/Internship] - [Name] - [Duration] - [Graduation date] - [Role]": "Accio Lab社招/实习-姓名-实习时长-毕业时间-感兴趣的岗位方向"};
 const tracks=[...document.querySelectorAll('.track')];
 const toggle=document.querySelector('.playback');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
