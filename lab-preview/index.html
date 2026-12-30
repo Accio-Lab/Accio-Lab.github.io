@@ -8,7 +8,7 @@
 <meta name="description" content="Publications, models and open-source tools from Accio Lab at Alibaba Group.">
 <style>
 *{box-sizing:border-box}
-body{margin:0 auto;padding:0 5%;max-width:1320px;color:#17252d;background:white;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body{margin:0 auto;padding:0 clamp(24px,3vw,72px);color:#17252d;background:white;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 a:hover,a:focus-visible{color:#00695b;text-decoration:underline;text-underline-offset:4px}
 header,nav,.brand,footer,.heading,.links{display:flex;align-items:center}
@@ -47,7 +47,7 @@ aside{display:block}aside section{margin-bottom:30px}footer{font-size:12px}
 .publication-meta{display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start;gap:4px 14px}
 .venue{color:#00695b;font-size:13px;font-weight:600;white-space:nowrap}
 
-body{background:#faf8f1;color:#1d2925;max-width:1480px;font-family:"Helvetica Neue",Arial,sans-serif}
+body{background:#faf8f1;color:#1d2925;font-family:"Helvetica Neue",Arial,sans-serif}
 header{border-bottom:1px solid #27332c;padding:23px 0}
 nav{font-weight:500}
 main{display:block;padding:0 0 28px}
@@ -232,6 +232,20 @@ header h1{font:inherit;letter-spacing:normal}
  #area button{font-size:clamp(12px,3.55vw,14px);min-height:40px}
 }
 @media(max-width:400px){#area{justify-content:space-between;column-gap:6px}}
+@media(min-width:951px){
+ .stage .print canvas{height:clamp(330px,min(30vw,48vh),620px)}
+ article h3{max-width:76ch}
+ .project p{max-width:58ch}
+}
+@media(min-width:1600px){
+ .stage .copy h2,html:lang(zh) .stage .copy h2{font-size:clamp(62px,3.65vw,88px)}
+ .stage .copy p{font-size:clamp(19px,1.05vw,23px);max-width:49ch}
+ html:lang(zh) .stage .copy p{max-width:30em}
+ .project p,#join .apply p{font-size:clamp(17px,.9vw,20px)}
+ .stage .read,nav,.links,#area button{font-size:clamp(15px,.82vw,18px)}
+ article{grid-template-columns:clamp(135px,8vw,195px) 1fr}
+ article time,.venue,.copy small{font-size:15px}
+}
 </style>
 </head>
 <body id="top"><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
