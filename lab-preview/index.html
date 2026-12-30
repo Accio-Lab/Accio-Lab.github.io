@@ -263,6 +263,31 @@ header h1{font:inherit;letter-spacing:normal}
  #join .apply>p,#join .email-template{grid-template-columns:1fr;gap:2px}
  #papers .links{font-size:13px;gap:.65em}
 }
+
+#join .join-head{display:flex;align-items:baseline;gap:12px 24px;flex-wrap:wrap}
+#join .join-head .location{margin:0}
+#join .jobs{margin-top:20px}
+#join ul{margin:0}
+#join li{border:0;font-size:inherit;line-height:1.45;padding:0}
+#join .jobs,#join .apply>p,#join .email-template{font-size:clamp(16px,1vw,20px)}
+#join .apply>p,#join .email-template{margin:0;column-gap:14px;grid-template-columns:5.35em minmax(0,1fr)}
+html:lang(zh) #join .apply>p,html:lang(zh) #join .email-template{grid-template-columns:4.1em minmax(0,1fr)}
+#join .email-template #subject-template{line-height:inherit}
+@media(min-width:841px){
+ #join .jobs{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:clamp(36px,4vw,76px);grid-template-rows:repeat(4,auto);row-gap:10px}
+ #join .jobs>div,#join ul{display:grid;grid-row:1 / 5;grid-template-rows:subgrid}
+ #join .jobs>div:first-child{grid-column:1}
+ #join .apply{grid-column:2}
+ #join .apply>p,#join .email-template{align-items:start}
+}
+@media(max-width:840px){
+ #join ul,#join .apply{display:grid;gap:10px}
+ #join .apply{border-top:1px solid #d4d6cc;padding-top:18px;margin-top:18px}
+}
+@media(max-width:460px){
+ #join .join-head{display:grid;gap:8px}
+ #join .jobs .apply>p,#join .jobs .email-template{grid-template-columns:1fr;gap:2px}
+}
 </style>
 </head>
 <body id="top"><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -376,10 +401,9 @@ header h1{font:inherit;letter-spacing:normal}
 </article>
 </section>
 <aside><section id="join" aria-labelledby="join-title">
-<h2 id="join-title">Join us</h2>
+<div class="join-head"><h2 id="join-title">Join us</h2><p class="location">Hangzhou · Full-time &amp; internships</p></div>
 <div class="jobs">
 <div>
-<p class="location">Hangzhou · Full-time &amp; internships</p>
 <ul>
 <li>Training Infrastructure</li>
 <li>Agentic RL Infrastructure</li>
